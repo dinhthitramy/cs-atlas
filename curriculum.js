@@ -1258,3 +1258,35 @@ const curriculumByLanguage = {
     }
   ]
 };
+const hardwareLessons = [
+  [
+    "01-bo-mach-chu",
+    "Motherboard",
+    "Bo mạch chủ"
+  ],
+  [
+    "02-cpu",
+    "Central processing unit (CPU)",
+    "Bộ xử lý trung tâm (CPU)"
+  ],
+  [
+    "03-ram",
+    "Random access memory (RAM)",
+    "Bộ nhớ làm việc (RAM)"
+  ],
+  [
+    "04-ssd",
+    "Solid-state drive (SSD)",
+    "Ổ lưu trữ thể rắn (SSD)"
+  ],
+  [
+    "05-gpu",
+    "Graphics processing unit (GPU)",
+    "Bộ xử lý đồ họa (GPU)"
+  ],
+  [
+    "06-bo-nguon",
+    "Power supply unit (PSU)",
+    "Bộ nguồn (PSU)"
+  ]
+];

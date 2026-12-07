@@ -108,6 +108,17 @@ Tính dung lượng ảnh RGBA (Red, Green, Blue, Alpha — ba kênh màu và k�
 - Thực hành · Dùng bốn thẻ 8, 4, 2, 1 để biểu diễn 5, 10 và 13. Đọc mẫu thẻ bạn học tạo.
 - Quiz · Ảnh RGB 2 × 2 với một byte mỗi kênh cần bao nhiêu byte cho điểm ảnh? Đáp án: 4 × 3 = 12 byte.
 
+Bắt đầu với [00 · Làm quen với các bộ phận máy tính](lessons/M01/00-tong-quan-linh-kien.pptx). Theo dõi một dòng chữ từ bàn phím lên màn hình rồi xuống ổ lưu trữ. Sau đó học cột Người mới theo thứ tự, hoặc chọn bài Chuyên sâu về phần muốn tìm hiểu kỹ. Mỗi file PowerPoint bằng tiếng Việt có 60 phút học và 30 phút thực hành.
+
+| Linh kiện | Người mới | Chuyên sâu |
+|---|---|---|
+| Bo mạch chủ | [PowerPoint](lessons/M01/beginner/01-bo-mach-chu.pptx) | [PowerPoint](lessons/M01/mastery/01-bo-mach-chu.pptx) |
+| Bộ xử lý trung tâm (CPU) | [PowerPoint](lessons/M01/beginner/02-cpu.pptx) | [PowerPoint](lessons/M01/mastery/02-cpu.pptx) |
+| Bộ nhớ làm việc (RAM) | [PowerPoint](lessons/M01/beginner/03-ram.pptx) | [PowerPoint](lessons/M01/mastery/03-ram.pptx) |
+| Ổ lưu trữ thể rắn (SSD) | [PowerPoint](lessons/M01/beginner/04-ssd.pptx) | [PowerPoint](lessons/M01/mastery/04-ssd.pptx) |
+| Bộ xử lý đồ họa (GPU) | [PowerPoint](lessons/M01/beginner/05-gpu.pptx) | [PowerPoint](lessons/M01/mastery/05-gpu.pptx) |
+| Bộ nguồn (PSU) | [PowerPoint](lessons/M01/beginner/06-bo-nguon.pptx) | [PowerPoint](lessons/M01/mastery/06-bo-nguon.pptx) |
+
 ### Bước tiếp theo
 
 M02 Tư duy và lập trình, M05 Kiến trúc và hệ điều hành

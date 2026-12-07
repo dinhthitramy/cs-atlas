@@ -1,4 +1,9 @@
 const vietnameseUI = {
+  "Hardware lessons (Vietnamese PowerPoint)": "Bài giảng phần cứng (PowerPoint tiếng Việt)",
+  "00 · Meet the parts of a computer": "00 · Làm quen với các bộ phận máy tính",
+  "Start with the overview, then choose a part to investigate.": "Học bài tổng quan, sau đó chọn linh kiện bạn muốn phân tích sâu.",
+  "Start with the overview, then open the Beginner lessons in order.": "Học bài tổng quan trước, sau đó mở lần lượt các bài dành cho người mới.",
+  "Computer hardware: six 90-minute lessons (Vietnamese, PowerPoint)": "Phần cứng máy tính · 6 buổi, mỗi buổi 90 phút (PowerPoint)",
   "Abbreviations in this module": "Chữ viết tắt trong module",
   "Download lesson slides (Vietnamese, PowerPoint)": "Tải slide bài giảng tiếng Việt (PowerPoint)",
   "Dark mode": "Chế độ tối",

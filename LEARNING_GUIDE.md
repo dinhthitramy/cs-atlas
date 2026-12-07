@@ -108,6 +108,17 @@ Convert 13 to binary (1101) and explain the four place values. Show why the RGBA
 - Class activity · Label four cards 8, 4, 2, and 1. Turn cards on or off to show 5, 10, and 13. Read the pattern your partner makes.
 - Quiz · How many bytes do the pixels of a 2 × 2 RGB image need at one byte per channel? Answer: 12 bytes, from four pixels with three channels each.
 
+Start with [00 · Meet the parts of a computer](lessons/M01/00-tong-quan-linh-kien.pptx). Follow a sentence from keyboard to screen and storage. Then take the Beginner lessons in order or choose a Mastery lesson to explore one part. Each PowerPoint is in Vietnamese and includes 60 minutes of instruction and 30 minutes of practice.
+
+| Part | Beginner | Mastery |
+|---|---|---|
+| Motherboard | [PowerPoint](lessons/M01/beginner/01-bo-mach-chu.pptx) | [PowerPoint](lessons/M01/mastery/01-bo-mach-chu.pptx) |
+| Central processing unit (CPU) | [PowerPoint](lessons/M01/beginner/02-cpu.pptx) | [PowerPoint](lessons/M01/mastery/02-cpu.pptx) |
+| Random access memory (RAM) | [PowerPoint](lessons/M01/beginner/03-ram.pptx) | [PowerPoint](lessons/M01/mastery/03-ram.pptx) |
+| Solid-state drive (SSD) | [PowerPoint](lessons/M01/beginner/04-ssd.pptx) | [PowerPoint](lessons/M01/mastery/04-ssd.pptx) |
+| Graphics processing unit (GPU) | [PowerPoint](lessons/M01/beginner/05-gpu.pptx) | [PowerPoint](lessons/M01/mastery/05-gpu.pptx) |
+| Power supply unit (PSU) | [PowerPoint](lessons/M01/beginner/06-bo-nguon.pptx) | [PowerPoint](lessons/M01/mastery/06-bo-nguon.pptx) |
+
 ### Next Steps
 
 M02 Problem Solving & Programming, M05 Architecture & Operating Systems

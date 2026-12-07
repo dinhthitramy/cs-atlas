@@ -119,6 +119,15 @@ def explain_abbreviations(records, language):
 explain_abbreviations(english_modules, "en")
 explain_abbreviations(vietnamese_modules, "vi")
 
+hardware_lessons = [
+    ("01-bo-mach-chu", "Motherboard", "Bo mạch chủ"),
+    ("02-cpu", "Central processing unit (CPU)", "Bộ xử lý trung tâm (CPU)"),
+    ("03-ram", "Random access memory (RAM)", "Bộ nhớ làm việc (RAM)"),
+    ("04-ssd", "Solid-state drive (SSD)", "Ổ lưu trữ thể rắn (SSD)"),
+    ("05-gpu", "Graphics processing unit (GPU)", "Bộ xử lý đồ họa (GPU)"),
+    ("06-bo-nguon", "Power supply unit (PSU)", "Bộ nguồn (PSU)"),
+]
+
 def write_guide(modules, intro, vi):
     def tr(en, vn):
         return vn if vi else en
@@ -170,6 +179,16 @@ def write_guide(modules, intro, vi):
             fields.append((tr("Abbreviations in this module", "Chữ viết tắt trong module"), bullets(m["abbreviations"])))
         for heading, content in fields:
             sections.extend(["### " + heading, content])
+            if m["id"] == 1 and heading == tr("Teaching Materials", "Học liệu giảng dạy"):
+                sections.append(tr(
+                    "Start with [00 · Meet the parts of a computer](lessons/M01/00-tong-quan-linh-kien.pptx). Follow a sentence from keyboard to screen and storage. Then take the Beginner lessons in order or choose a Mastery lesson to explore one part. Each PowerPoint is in Vietnamese and includes 60 minutes of instruction and 30 minutes of practice.",
+                    "Bắt đầu với [00 · Làm quen với các bộ phận máy tính](lessons/M01/00-tong-quan-linh-kien.pptx). Theo dõi một dòng chữ từ bàn phím lên màn hình rồi xuống ổ lưu trữ. Sau đó học cột Người mới theo thứ tự, hoặc chọn bài Chuyên sâu về phần muốn tìm hiểu kỹ. Mỗi file PowerPoint bằng tiếng Việt có 60 phút học và 30 phút thực hành."
+                ))
+                header = tr("| Part | Beginner | Mastery |", "| Linh kiện | Người mới | Chuyên sâu |")
+                rows = [header, "|---|---|---|"]
+                for slug, en_name, vi_name in hardware_lessons:
+                    rows.append(f"| {tr(en_name, vi_name)} | [PowerPoint](lessons/M01/beginner/{slug}.pptx) | [PowerPoint](lessons/M01/mastery/{slug}.pptx) |")
+                sections.append("\n".join(rows))
             if heading == tr("Prerequisites", "Kiến thức tiên quyết") and "branchPrep" in m:
                 sections.append(m["branchPrep"])
     filename = "LEARNING_GUIDE.vi.md" if vi else "LEARNING_GUIDE.md"
@@ -178,4 +197,5 @@ def write_guide(modules, intro, vi):
 write_guide(english_modules, guide, False)
 write_guide(vietnamese_modules, intro_vi, True)
 catalog = {"en": english_modules, "vi": vietnamese_modules}
-(root / "curriculum.js").write_text("const curriculumByLanguage = " + json.dumps(catalog, ensure_ascii=False, indent=2) + ";\n")
+(root / "curriculum.js").write_text("const curriculumByLanguage = " + json.dumps(catalog, ensure_ascii=False, indent=2) + ";\n"
+    + "const hardwareLessons = " + json.dumps(hardware_lessons, ensure_ascii=False, indent=2) + ";\n")

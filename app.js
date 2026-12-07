@@ -129,7 +129,38 @@ function showDetail(id){
    link.href = "lessons/" + lessons[id] + "-chu-thich.pptx";
    link.download = "";
    link.textContent = t("Download lesson slides (Vietnamese, PowerPoint)");
-   $("body").querySelectorAll("details")[1].append(link);
+   const teaching = $("body").querySelectorAll("details")[1];
+   if (id === 1) {
+     const section = document.createElement("section");
+     const heading = document.createElement("h3");
+     heading.textContent = t("Hardware lessons (Vietnamese PowerPoint)");
+     const overview = document.createElement("a");
+     overview.href = "lessons/M01/00-tong-quan-linh-kien.pptx";
+     overview.download = "";
+     overview.textContent = t("00 · Meet the parts of a computer");
+     const instructions = document.createElement("p");
+     instructions.textContent = t(deep ? "Start with the overview, then choose a part to investigate." : "Start with the overview, then open the Beginner lessons in order.");
+     const parts = document.createElement("ol");
+     for (const [slug, en, vi] of hardwareLessons) {
+       const item = document.createElement("li");
+       const deck = document.createElement("a");
+       deck.href = "lessons/M01/" + (deep ? "mastery" : "beginner") + "/" + slug + ".pptx";
+       deck.download = "";
+       deck.textContent = document.documentElement.lang === "vi" ? vi : en;
+       item.append(deck);
+       parts.append(item);
+     }
+     section.append(heading, overview, instructions, parts);
+     teaching.querySelector("summary").after(section);
+     const recap = document.createElement("p");
+     const hardware = document.createElement("a");
+     hardware.href = "lessons/M01-phan-cung-6-buoi.pptx";
+     hardware.download = "";
+     hardware.textContent = t("Computer hardware: six 90-minute lessons (Vietnamese, PowerPoint)");
+     recap.append(hardware);
+     teaching.append(recap);
+   }
+   teaching.append(link);
  }
  if (m.abbreviations.length) {
    const glossary = document.createElement("details");
