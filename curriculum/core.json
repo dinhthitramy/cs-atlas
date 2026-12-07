@@ -1,0 +1,158 @@
+[
+  {
+    "id": 4,
+    "title": "Data Structures & Algorithms",
+    "objective": "Choose a data structure based on the operations you need. Explain why your algorithm works and predict how its cost changes as the input grows.",
+    "topics": [
+      "Arrays and linked lists: the cost of reading, inserting, and deleting items",
+      "Stacks, queues, hash tables, collisions, and load factor",
+      "Search trees, heaps, graphs, breadth-first search (BFS), and depth-first search (DFS)",
+      "Sorting, binary search, and loop invariants",
+      "Greedy algorithms, dynamic programming, and counterexamples",
+      "Time and space complexity, worst-case cost, and amortized cost"
+    ],
+    "notes": [
+      "An array lets you calculate an item's address from its index. Inserting at the front of a packed array means shifting the remaining items. In a linked list, inserting takes only a few link changes once you have found the position. Finding it can take a walk through the entire list. Include that search when comparing costs.",
+      "A stack removes the newest item first, which helps when you need to retrace your steps. A queue removes the oldest item first. BFS uses a queue to visit a graph one layer at a time. With adjacency lists and a visited mark set when each vertex enters the queue, BFS takes O(V + E) time for V vertices and E edges. In an unweighted graph, it finds a path with the fewest edges.",
+      "A hash function narrows the search to a bucket. When keys collide, the program must compare keys within that bucket. An expected lookup cost of O(1) depends on a good spread of keys and a suitable load factor. A balanced search tree supports range queries and keeps lookup time at O(log n).",
+      "A greedy algorithm makes choices it never takes back. You need a reason each choice is safe. To make 6 with coins worth 1, 3, and 4, taking the largest first uses three coins. Two 3s are enough. Dynamic programming starts with d[0] = 0. For each sum s, try each coin c ≤ s that leaves a reachable sum. Set d[s] to the smallest 1 + d[s − c]. For k coin values and integer target S, this takes O(kS) time and O(S) space."
+    ],
+    "exercise": "Trace a stack and a queue on paper. Use a hash table to count how often items occur. Implement binary search on a sorted list. Test an empty list, repeated keys, a missing key, and keys at both ends. Count comparisons as you double the input size.",
+    "project": "Build a route finder that uses the fewest hops between classrooms. Read an edge list, build adjacency lists, and record each vertex's parent during BFS. Use the parents to print a route. Submit a map, your code, and tests for a trip to the same room, a cycle, and an unreachable room.",
+    "mastery": "Design two solutions to the same scheduling or coin-change problem. Find an input where a shortcut fails. Compare both solutions with exhaustive search on small examples. Identify inputs for which each approach is worth using. Report time, memory, input sizes, and the limits of your conclusion.",
+    "outcome": "Turn a problem description into a model, implement and test a solution, and explain which assumptions make it correct.",
+    "assessment": "Recover a shortest path on a new graph using BFS. Explain what the visited set does and derive the time bound by counting vertex and edge visits. For mastery, change one assumption and show why the old solution can lose its guarantee.",
+    "teaching": [
+      "Slides · Draw A–B–D and A–C–E–D. Color the layers starting at A. Follow the parent links back from D to A.",
+      "Pair activity · One person holds vertex cards in a queue. The other records which vertices have been seen. Add edge B–C. Explain why each vertex still enters the queue only once.",
+      "Quiz · If edges have different travel times, does BFS guarantee the fastest trip? Answer: BFS minimizes the number of edges. Two fast edges can take less time than one slow edge."
+    ],
+    "resources": [
+      [
+        "Beginner · Watch the Algorithms and Data Structures weeks of CS50x. Trace one search yourself.",
+        "https://cs50.harvard.edu/x/"
+      ],
+      [
+        "Go deeper · Try the graph search and dynamic programming exercises in MIT 6.006 before checking the solutions.",
+        "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Computer Architecture & Operating Systems",
+    "objective": "Trace a machine instruction as it changes a register. Explain how an operating system shares CPU time, protects memory, and stores data.",
+    "topics": [
+      "Logic gates, adders, the arithmetic logic unit (ALU), registers, and the instruction cycle",
+      "Instruction sets, assembly language, machine code, cache, and RAM",
+      "The kernel, system calls, processes, threads, and scheduling",
+      "Virtual addresses, paging, page faults, and resident memory",
+      "File systems, files, directories, buffers, and durable writes",
+      "Concurrency, race conditions, mutexes, and deadlocks"
+    ],
+    "notes": [
+      "A logic gate transforms input bits according to a truth table. A circuit such as an ALU computes a result from its current inputs. A register holds a value across clock cycles. In a simple CPU, the program counter points to the instruction to fetch. The control unit decodes it and selects a path for the data. The CPU then updates registers or memory.",
+      "A process has its own virtual address space and resources managed by the kernel, the core of the operating system. Threads in one process share data, but each has its own stack and execution state. A system call lets a program ask the kernel to do work, such as reading a file or creating a process, within its permissions.",
+      "A page table maps virtual pages to physical memory frames. If a page is missing, a page fault lets the kernel allocate a frame or load the data. Resident set size (RSS) measures memory currently in RAM. Virtual size can include space the process has only reserved. A file write can also sit in a buffer. To promise that saved data will survive a failure, an app must account for how it flushes writes and what the storage system guarantees.",
+      "Two threads increasing the same variable can both read the same old value and write back the same result. One increase is lost. A mutex is a lock that can protect the whole read–change–write sequence. Threads that take several locks in different orders can wait for each other forever. Using a consistent order prevents this circular wait."
+    ],
+    "exercise": "On Linux or in a Linux virtual machine, run sleep 60 in the background. Use ps to find its process ID (PID), parent ID (PPID), and state. In a Python program, compare RSS before and after allocating and keeping a 16 MiB bytearray, then pause the program. Create a file, read it after the writer exits, and draw the layers involved.",
+    "project": "Create an observation log for a local process. Record the launch command, parent and child processes, RSS, and open files listed in /proc/PID/fd for your process. Draw the path of a file write and predict what will remain after the process exits.",
+    "mastery": "Build a multithreaded counter in Java or C++. Write one version with a mutex and another with an atomic integer. Compare the final counts with the expected number of increases. Measure what happens as you add threads. Explain how competition for shared data can slow the program down. Trace a short Hack assembly program by hand to connect addition with a register update.",
+    "outcome": "Use measurements to distinguish a busy CPU from memory pressure. Draw the boundary between a user program and the kernel. Identify the data threads share.",
+    "assessment": "Predict the state of a sleeping process, explain the difference between virtual size and RSS, and draw an order of thread operations that loses an update. For mastery, use measurements to defend your choice of synchronization and identify one limit of the experiment.",
+    "teaching": [
+      "Slides · Draw LOAD, ADD, and STORE beside three memory cells. Show two threads reading a cell that holds 4. Circle the three steps the lock must protect.",
+      "Class activity · Two learners act as threads. Both read the number on the board, add one on paper, and take turns writing the result. Repeat with a lock card. Only its holder may do the three steps.",
+      "Quiz · Two threads read 4 and each writes 5. How much did the counter increase? Answer: one. The second write stores the same result as the first."
+    ],
+    "resources": [
+      [
+        "Beginner · In Nand2Tetris Project 4, use the CPU Emulator to watch the registers change one instruction at a time.",
+        "https://www.nand2tetris.org/project04"
+      ],
+      [
+        "Go deeper · Read the OSTEP chapters on processes, address spaces, locks, and file system implementation. Try the chapter simulations.",
+        "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Computer Networks & Internet",
+    "objective": "Trace a web request across a local network and the Internet. Calculate network addresses and identify which layer to check when a connection fails.",
+    "topics": [
+      "OSI and TCP/IP layers and how they wrap data",
+      "Ethernet, MAC addresses, ARP, switches, and routers",
+      "IPv4, subnet masks, CIDR prefixes, gateways, and DHCP",
+      "IP, TCP, UDP, ports, and sockets",
+      "DNS, HTTP, HTTPS, and TLS",
+      "Secure connections, certificate checks, and service access controls"
+    ],
+    "notes": [
+      "Each network layer wraps the data it receives. On a local Ethernet network, a switch forwards frames using MAC addresses. A router chooses the next hop using the destination IP prefix. A new frame usually carries the packet after each router hop. The OSI model gives names to these functions. TCP/IP describes the protocols you actually use.",
+      "In 192.168.10.0/26, the first 26 bits are the network prefix. The remaining six bits allow 64 addresses. Here .0 identifies the network, .63 is the broadcast address, and ordinary hosts can use .1 through .62. The prefix tells a host whether to send directly or use its gateway. When a host joins, DHCP can supply its address, prefix length, gateway, and DNS server.",
+      "DNS looks up records for a name. A and AAAA records give IP addresses. For HTTPS over HTTP/1.1 or HTTP/2, the client opens a TCP connection and uses TLS to check the server's certificate and protect the data. HTTP/3 uses QUIC over UDP. An HTTP 404 means the client received an application-level response.",
+      "A request takes time to resolve a name, connect, transfer data, and process it. A second visit may reuse a DNS result, an existing connection, or cached content. To investigate the cause, keep the URL and network conditions the same. Record the cache settings and compare the timing charts in your browser's developer tools."
+    ],
+    "exercise": "Split 192.168.10.0/24 into four /26 subnets. Give the network address, broadcast address, and one valid gateway for each. Open a web page and use the browser's Network panel to record its URL, status code, protocol, and response wait time.",
+    "project": "Draw and build two local networks in a simulator. Connect them with a router and use one switch per network. Put a client at 192.168.10.2/26 and a web server at 192.168.10.66/26. Assign the router interfaces .1 and .65. Give each machine a gateway in its own subnet. Open the page from the client and save the address table and test results.",
+    "mastery": "On your own service, measure DNS time, connection time, and the wait for the first byte. Compare at least five visits and record the cache conditions. Describe the destination addresses or names used by the switch, router, and application at each step. Use your results to choose where to improve performance.",
+    "outcome": "Plan addresses for a small network, connect two subnets, and explain test results layer by layer.",
+    "assessment": "Give the correct host ranges for all four subnets. Have a partner rebuild the network from your notes. If the server works by IP but the name fails to resolve, choose a DNS check and explain why you would start there.",
+    "teaching": [
+      "Slides · Draw laptop – switch – router – switch – server. Label the final destination IP on the packet and the next hop's MAC on the frame. Redraw the frame after the router.",
+      "Class activity · Put one envelope inside another. Change the outer recipient at each hop and keep the inner destination label. Match the labels to addresses on your network diagram.",
+      "Quiz · When 192.168.10.2/26 sends to .66, whose MAC address does it look up with ARP? Answer: its local gateway's MAC address, because .66 is on the next subnet."
+    ],
+    "resources": [
+      [
+        "Beginner · Read MDN's How does the Internet work? Draw the route between two networks.",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+      ],
+      [
+        "Go deeper · Use Kurose and Ross's online lectures, interactive subnet exercises, and Wireshark labs with sample traces.",
+        "https://gaia.cs.umass.edu/kurose_ross/"
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Database & Data Management",
+    "objective": "Turn business rules into a data model, keep those rules true during simultaneous updates, and read a query execution plan.",
+    "topics": [
+      "Entity-relationship diagrams (ERDs), entities, relationship counts, primary keys, and foreign keys",
+      "SQL, JOIN, GROUP BY, NULL, and constraints",
+      "Functional dependencies, normalization, and update problems",
+      "B-tree indexes, selectivity, and EXPLAIN",
+      "Transactions, ACID, isolation levels, and recovery",
+      "NoSQL, document models, embedding, and references"
+    ],
+    "notes": [
+      "An enrollment row links a learner to a class. A combined key (learner_id, class_id) prevents duplicate enrollments. Copying the learner's name onto every row would mean updating several copies when it changes. Put the name in a Learner table and refer to it with a foreign key. A JOIN brings the related rows back together.",
+      "A B-tree index keeps keys in order, which helps the database find values or ranges. If a query needs most rows, reading the table in order can cost less than many index lookups. An index also uses storage and adds work to writes. Check the scan type, estimated rows, and actual rows to explain a plan.",
+      "A transaction groups changes into one unit. It can commit them or roll them back. ACID describes four properties. Atomicity makes the changes take effect together. Consistency relies on constraints and correct business rules. Isolation controls how simultaneous transactions interact. Durability protects committed changes according to the database and storage settings.",
+      "A document database can embed data you often read together, such as the lines of an order. When several documents hold the same information, decide which copy to update first and how to keep the others in sync. Use size, update frequency, and common queries to choose between embedding data and storing a reference."
+    ],
+    "exercise": "Create tables for learners, classes, and enrollments. Count learners in every class, including empty classes. Use LEFT JOIN and count the learner key on the enrollment side. Try a duplicate enrollment and an invalid foreign key to test the constraints.",
+    "project": "Design a class enrollment database with limited seats. Submit an ERD, table definitions, sample data, and a report of remaining seats. In a transaction, reduce the seat count with an UPDATE that requires seats > 0. Insert the enrollment only if exactly one row was updated. Roll back the whole transaction if enrollment fails.",
+    "mastery": "Use two SQL sessions to claim the last seat at the same time. Record a timeline, then check seats and enrollments. Create a large dataset with unevenly distributed values. Compare EXPLAIN ANALYZE for a SELECT before and after adding an index. Explain why the optimizer might still scan the table.",
+    "outcome": "Create a schema with constraints, write a report with a JOIN, preserve the seat count, and use an execution plan to decide whether an index helps.",
+    "assessment": "Check that the report includes empty classes, a duplicate enrollment never takes a seat, and only one of two simultaneous requests gets the last seat. For mastery, explain what keeps these rules true and what your new index costs on writes.",
+    "teaching": [
+      "Slides · Draw two learners and two classes. Use an enrollment card to link each pair that belongs together. Arrange the cards into a table with two foreign-key columns.",
+      "Class activity · Use one ticket for the last seat. Let two people both read “one seat left” and then record their enrollments. Repeat with one person at a time checking and taking the ticket in a single turn.",
+      "Quiz · After a LEFT JOIN, what does COUNT(enrollment.learner_id) return for a class with no enrollments? Answer: zero. The added row has NULL on the enrollment side, and COUNT of a column skips NULL."
+    ],
+    "resources": [
+      [
+        "Beginner · Work through tables, joins, aggregates, foreign keys, and transactions in the PostgreSQL Tutorial.",
+        "https://www.postgresql.org/docs/current/tutorial.html"
+      ],
+      [
+        "Go deeper · After your SQL project runs, study indexes, query planning, and concurrency control in CMU 15-445.",
+        "https://15445.courses.cs.cmu.edu/"
+      ]
+    ]
+  }
+]

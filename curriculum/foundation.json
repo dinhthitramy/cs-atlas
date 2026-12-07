@@ -1,0 +1,120 @@
+[
+  {
+    "id": 1,
+    "title": "Computer Fundamentals",
+    "objective": "Trace what happens when you open, edit, and save a photo. Explain how the same bits can represent a number, a letter, or a color.",
+    "topics": [
+      "Hardware and software",
+      "The CPU, RAM, storage, and input/output devices",
+      "Operating systems and applications",
+      "Bits, bytes, binary, and hexadecimal",
+      "Unicode, UTF-8, and RGB pixels",
+      "Capacity, latency, and data transfer rates"
+    ],
+    "notes": [
+      "When you open a photo, the app asks the operating system to read the file from storage. The data moves into memory so the app can decode it. The central processing unit (CPU) runs the instructions, and a graphics processor may help display the image. Saving writes the edited version back to storage. If you close the app while your changes are only in RAM, you may lose them.",
+      "Each place in a binary number stands for a power of two. Read 01000001 as an unsigned integer and you get 64 + 1 = 65. Read it as ASCII text and you get the letter A. One byte has eight bits, so it has 256 possible patterns. UTF-8 uses one to four bytes for each Unicode code point. Counting letters on the screen can therefore give a different result from counting bytes in a file.",
+      "A pixel is one colored square. A 2 × 2 picture has two rows of two squares, or four pixels. In 8-bit RGB, each pixel stores three numbers from 0 to 255 for red, green, and blue light. A yellow pixel (255, 255, 0) uses one byte for each number, including zero. That is 3 bytes for yellow and 3 + 3 + 3 + 3 = 12 bytes for all four raw pixels. Add one column and you have 3 × 2 = 6 pixels, or 18 bytes.",
+      "A 100 × 100 RGB image with eight bits per color channel needs 100 × 100 × 3 = 30,000 bytes for its raw pixels. Compression and file information affect the size on disk. One MB is 1,000,000 bytes. One MiB is 1,048,576 bytes. Latency tells you how long you wait for an operation. Bandwidth tells you how much data can move per unit of time."
+    ],
+    "exercise": "Open your system information and record the CPU model, RAM size, and storage capacity. Check memory use before and after opening a large image. Identify the parts in a teardown photo of your model or in a powered-off practice computer. Create two UTF-8 files without a final newline. Put A in one and the single character ế in the other, then compare their byte counts.",
+    "project": "Create a one-page computer profile with a parts diagram, your measurements, and the path a photo takes through the machine. Compare your predicted raw image size with the actual file size. Give one possible reason for the difference.",
+    "mastery": "Predict the raw size of a 1920 × 1080 RGBA image with eight bits per channel. Check it with a short program. Time several reads of the same file and explain how a cache might affect the results. Identify one conclusion the measurements cannot support. Move on if you can explain your steps and back them up with measurements.",
+    "outcome": "Read a computer's specifications, estimate raw data size, and point to where the data lives at each step.",
+    "assessment": "Convert 13 to binary (1101) and explain the four place values. Show why the RGBA example needs 8,294,400 bytes. On your diagram, point to the step that saves the image to persistent storage. Give one reason the file size can differ from the raw pixel size.",
+    "teaching": [
+      "Slides · Show an SSD, RAM, and a CPU side by side. Draw SSD → RAM ↔ CPU and ask learners to trace a photo as it opens. Add an arrow from RAM to the SSD when the user saves.",
+      "Class activity · Label four cards 8, 4, 2, and 1. Turn cards on or off to show 5, 10, and 13. Read the pattern your partner makes.",
+      "Quiz · How many bytes do the pixels of a 2 × 2 RGB image need at one byte per channel? Answer: 12 bytes, from four pixels with three channels each."
+    ],
+    "resources": [
+      [
+        "Beginner · Watch CS50x Week 0 through the section on how bits represent numbers, letters, and images.",
+        "https://cs50.harvard.edu/x/"
+      ],
+      [
+        "Go deeper · In Nand2Tetris Project 1, build NOT and AND gates from NAND gates. Test every input combination.",
+        "https://www.nand2tetris.org/project01"
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Computational Thinking & Programming",
+    "objective": "Turn a written request into an algorithm with clear inputs, outputs, and edge cases. Implement it in Python and check the results against answers you worked out by hand.",
+    "topics": [
+      "Breaking a problem into parts and choosing which details matter",
+      "Pseudocode and flowcharts",
+      "Variables, types, conditions, and loops",
+      "Functions and variable scope",
+      "Lists, dictionaries, and strings",
+      "JSON files, exceptions, debugging, and testing"
+    ],
+    "notes": [
+      "Start with a small example you can solve by hand. To list unfinished tasks, take a list where each task has an ID, a name, and a status. Visit each task and keep it if it is unfinished. After each step, the result should contain exactly the unfinished tasks you have visited. This rule helps you check the loop even when the input is empty.",
+      "Act out the loop with three tasks. Task 11 is unfinished, 12 is done, and 13 is unfinished. Start with []. After task 11 the result is [11]. Task 12 is done, so the result stays [11]. Task 13 adds its ID, giving [11, 13]. Return the result after visiting every task. Returning on the first pass would leave out task 13.",
+      "Python variables refer to objects. If a is a list and you write b = a, adding an item to b changes the list seen through a as well. A function that builds a new result list can leave the input alone. Give each function one job, such as filtering tasks, reading a file, or showing results. This makes the logic easy to test with a small example.",
+      "Decide how to handle three cases before writing the file code. A missing file can mean this is the first run. A valid empty list means there are no tasks yet. If the JSON is damaged, report the error and keep the file so the user can repair it. Save data in one run and open it in another to check that it lasts."
+    ],
+    "exercise": "Draw a flowchart for completing a task. Trace it with an empty list, a valid ID, and a missing ID. Write a function that filters unfinished tasks. Predict each output, then run the function. Add a test that checks the input is still the same after filtering.",
+    "project": "Build a command-line task manager that can add tasks, list them, and mark them complete by a stable ID. Save the tasks as JSON between runs. Write an example that lets a classmate create two tasks with the same name, finish just one, and reopen the list.",
+    "mastery": "Use an earlier Python or Java project as your starting test. Separate the task rules from the file operations. Reproduce a state bug with a test and keep that test to catch the bug if it returns. Design a save operation that writes a temporary file and then replaces the original on the same file system. Explain what the user will find if the program stops halfway through. Skip syntax practice if your existing work shows these skills.",
+    "outcome": "Build a small program that saves data, interpret errors while it runs, and turn a behavior requirement into a repeatable test.",
+    "assessment": "Demonstrate all three commands across two runs. Check an empty list, duplicate names, and a missing ID. Damage a copy of the data file. Verify that the program reports the error and preserves that copy. Explain when the task search loop stops.",
+    "teaching": [
+      "Slides · Write three tasks on cards with different IDs. Draw a decision diamond labeled “Done?” with branches for keeping or skipping a card. Place the result cards beside three lines of loop pseudocode.",
+      "Class activity · One partner plays the computer while the other reads the filtering instructions. Swap roles and try an empty list before running Python.",
+      "Quiz · Two tasks have the same name and different IDs. Which one might a function update if it searches by name? Answer: it depends on the search order. A unique ID lets the caller choose exactly one."
+    ],
+    "resources": [
+      [
+        "Beginner · In CS50P, practice functions, conditions, and loops. Use Unit Tests and File I/O for the project.",
+        "https://cs50.harvard.edu/python/"
+      ],
+      [
+        "Go deeper · Compare your command-line design with Data Structures, Input and Output, and Errors and Exceptions in the Python Tutorial.",
+        "https://docs.python.org/3/tutorial/"
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Mathematics for CS",
+    "objective": "Write true-or-false conditions using logic, prove a claim about discrete objects, and use probability or linear algebra to model a small decision.",
+    "topics": [
+      "Statements, quantifiers, and truth tables",
+      "Sets, relations, and functions",
+      "Counting, induction, and counterexamples",
+      "Graphs and prerequisite relationships",
+      "Conditional probability, independence, and expected value",
+      "Vectors, dot products, and matrix multiplication"
+    ],
+    "notes": [
+      "Let P be the set of prerequisites and D the set of completed modules. A module is available if P ⊆ D, meaning every item in P is also in D. If P is empty, any D meets the rule. The opposite of “all prerequisites are complete” is “at least one prerequisite is missing.” Mixing up “all” and “any” could unlock a module after just one requirement is met.",
+      "Suppose A takes 2 hours for 3 points, and B takes 3 hours for 4 points. Taking both uses 2 + 3 = 5 hours and earns 3 + 4 = 7 points. That makes the schedule feasible under a five-hour limit. To show it is optimal, compare it with all other feasible schedules. For example, A and C earn 9 points but take 6 hours, so rule that schedule out before comparing scores.",
+      "A proof by induction needs a starting case and a step. The empty set has one subset. Add a new item to a set of n items. For each old subset you now have two choices: include the new item or leave it out. The count doubles from 2ⁿ to 2⁽ⁿ⁺¹⁾. Small examples suggest the pattern. The induction step proves it for every nonnegative integer n.",
+      "Pick one of four flashcards at random, with each card equally likely. Two are math cards and two are networking cards. Once you know you drew a math card, only two possibilities remain. If you reviewed one math card, the chance you reviewed the card you drew is 1/2. To find expected study time, multiply each possible duration by its probability and add the results. Expected times for several activities add together even when the activities depend on each other.",
+      "The vector x = (1, 0, 1) selects the first and third sessions. If their durations are given by h = (2, 3, 4), the dot product h·x is 6 hours. Put several rows into a matrix A and Ax can calculate hours, cost, and other resource use at once. Use the same unit for all terms you add within a row."
+    ],
+    "exercise": "Build a truth table for completing both A and B. List all subsets of three sessions and check the count by induction. Make a table of reviewed cards by subject and use it to calculate a conditional probability. Multiply a 2 × 3 matrix by a session selection vector by hand.",
+    "project": "Plan a review schedule with five hours available. Three sessions take (2, 3, 4) hours and are worth (3, 4, 6) points. List all eight subsets and calculate hours and points for each. Show every feasible schedule and the one with the most points. Check your hand calculations against a Python program.",
+    "mastery": "Model the schedule with binary variables. If session j requires session i, use xⱼ ≤ xᵢ. Check your mixed-integer linear programming (MILP) model by listing every choice for a small example. Then try large neighborhood search (LNS) on a larger example. Record the feasible solution, runtime, random seed, and any bound. Claim an optimum only if the bound proves it or you have checked every choice.",
+    "outcome": "Express a requirement in symbols, disprove a false claim with a counterexample, and explain the meaning of each coefficient in a decision model.",
+    "assessment": "Prove there are eight subsets of three sessions. Show that the first two sessions earn seven points in five hours. Use your table to prove this is optimal. Write the unlock rule for two prerequisites and give a counterexample to replacing AND with OR. Explain the denominator in your conditional probability calculation.",
+    "teaching": [
+      "Slides · Draw sets for required and completed modules. Lay out cards for sessions of 2, 3, and 4 hours. Use three on/off boxes to select cards and add the hours.",
+      "Class activity · Divide the eight possible schedules among small groups. Record hours and points in one table. Explain how you know every choice is present.",
+      "Quiz · If B requires A, does xB = 0 force xA = 0? Answer: no. The rule xB ≤ xA allows (xA, xB) = (1, 0)."
+    ],
+    "resources": [
+      [
+        "Beginner · In the MIT 6.042J open textbook, work through examples on statements, sets, counting, and probability.",
+        "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+      ],
+      [
+        "Go deeper · Study systems of equations and matrix multiplication in MIT 18.06SC Unit I. Explain what each row in your schedule model measures.",
+        "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+      ]
+    ]
+  }
+]

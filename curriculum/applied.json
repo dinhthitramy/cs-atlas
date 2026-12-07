@@ -1,0 +1,156 @@
+[
+  {
+    "id": 8,
+    "title": "Software Engineering",
+    "objective": "Turn the rule “people can manage only their own tasks” into an API contract, rules in your code, and tests you can run again.",
+    "topics": [
+      "Object-oriented programming (OOP), encapsulation, and rules an object must always satisfy",
+      "SOLID principles, separate responsibilities, and the Strategy design pattern",
+      "UML class diagrams and sequence diagrams",
+      "Git, feature branches, code review, and integration",
+      "REST APIs, input checks, authentication, and authorization",
+      "Unit, integration, and end-to-end tests"
+    ],
+    "notes": [
+      "Start with an invariant: a rule that must stay true. For example, a completed task must have a completion time. A complete() method can update the status and time together. Let the task class own this rule. The HTTP handler can translate JSON into a method call. You can then test the rule without starting a server.",
+      "Draw a sequence diagram for editing a task. Follow the request from the browser through authentication, the request handler, and the task service to storage. The login session tells you who is making the request. To check permission, look at the action, the user's ID, and the owner of the actual record. Use an established session library and a dedicated password hashing function.",
+      "Use SOLID principles where you can identify a reason for code to change. Suppose normal and urgent tasks have different deadline rules. The Strategy pattern lets both rules use the same interface, so the caller can select either one. Test each rule with examples. If there is only one stable rule, a small function can express it clearly.",
+      "An API contract describes the method, path, data format, and expected result. For POST /tasks, specify the required fields and the 201 response for successful creation. Unit tests check task state changes. Integration tests use a test database to check transactions and how objects map to rows. An end-to-end test logs in, creates a task, and reloads the page."
+    ],
+    "exercise": "Create sample accounts for Alex and Ben. Draw a permissions table for viewing, editing, and deleting Alex's task. Fill in the allowed actions for a guest, Alex, and Ben. Turn each cell into a test. Create a Git branch, change a permission rule, rerun the tests, and explain the change in the commit message.",
+    "project": "Turn the task manager into a web app. Use a familiar framework to support login sessions, add and complete tasks, and save data in SQL. Submit a sequence diagram for completing a task, contracts for three endpoints, sample data, run instructions, and tests. A single HTML page is enough for the beginner version.",
+    "mastery": "Start with an API you have built. Trace a request through the controller, service, and database transaction. Design a way to handle two simultaneous edits to one task. For example, store a version number and update only if it still matches. Test with two transactions, record the outcomes, and explain when you would choose a lock.",
+    "outcome": "A classmate can download the code, run your tests, sign in with two accounts, and verify that each user can edit only the data they are allowed to change.",
+    "assessment": "For the beginner track, show that data survives a restart, invalid requests get clear errors, all permission tests match the table, and the business rules have their own tests. For mastery, send two valid updates based on the same version. Show that just one succeeds and explain the response to the other request.",
+    "teaching": [
+      "Slides · Draw User → API → Database. Label the tasks with owner cards for Alex and Ben. Color each cell of the permissions table.",
+      "Pair activity · One learner plays the API. Another hands over a slip naming the user, action, and owner. The API checks the rule before changing the task card.",
+      "Quiz · Ben signs in successfully. Can he complete Alex's task? Answer: login confirms Ben's identity. The owner-only rule makes the API reject his update."
+    ],
+    "resources": [
+      [
+        "Beginner · Read Object-Oriented Programming on Dev.java and model a task as a class.",
+        "https://dev.java/learn/"
+      ],
+      [
+        "Beginner · Follow the Spring REST service guide to build an endpoint that returns JSON. Replace the greeting with a task.",
+        "https://spring.io/guides/gs/rest-service/"
+      ],
+      [
+        "Go deeper · Use Spring's Testing the Web Layer guide to separate HTTP tests from tests of business rules.",
+        "https://spring.io/guides/gs/testing-web/"
+      ],
+      [
+        "Go deeper · Check your permissions table against the access control principles in the OWASP Authorization Cheat Sheet.",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Infrastructure & Cloud",
+    "objective": "Release a version of your app on Linux. Trace a request through the services, locate the stored data, and restore the service from a known release.",
+    "topics": [
+      "Linux servers, service accounts, file permissions, and logs",
+      "Virtual machines, containers, images, and volumes",
+      "Dockerfiles, Compose, and internal networks",
+      "Nginx as a reverse proxy, TLS, and health checks",
+      "Continuous integration and delivery (CI/CD), releases, backups, and recovery",
+      "Monitoring, latency, error rate, AWS, and Azure"
+    ],
+    "notes": [
+      "A virtual machine runs a guest operating system with its own kernel. Linux containers share the Linux host's kernel while limiting which resources their processes can see. An image contains read-only layers and startup instructions. Each container gets its own writable layer. Store the database in a volume so that you can replace the container and keep the data.",
+      "In a three-service setup, the browser sends a request to Nginx. Nginx forwards it to the API over an internal network. The API looks up the database by its service name. A port published on the host can differ from the port the container listens on. Each hop can fail separately. Put the same request ID in the logs at each hop so you can follow a single request.",
+      "Continuous integration runs tests for each change and builds an image labeled with the commit ID. The delivery pipeline deploys that tested image, waits until the app is ready, and checks a read and a write through the proxy. Track error rate and p95 latency, the response time at or below which about 95% of requests finish. Record the sample count and time window when comparing releases.",
+      "A volume survives container replacement but can still be lost with its disk. Use a database backup tool to make a consistent copy. Store it separately and restore it into a fresh database to check the records. An older app image can run only if it still understands the schema. Add new fields before removing columns that an older version reads.",
+      "On AWS or Azure, identify the compute, networking, storage, and service identity resources. An EC2 or Azure virtual machine can run the app. S3 or Blob Storage can hold backups. On a deployment diagram, label the data region, each service's permissions, and the resources that cost money. You can do the entire lab in a local virtual machine."
+    ],
+    "exercise": "On a local Linux machine, find the API process and port, read the logs for one request, package the app, and attach a database volume. Create a sample task, replace both the app and database containers, and check that the task remains. Stop only the API and compare the proxy response with the logs.",
+    "project": "Deploy the task manager on Linux with Compose, Nginx, an API, and a database. Add a pipeline that tests the code, builds an image for the commit, deploys to a test environment, and checks a read and a write. Write an operations guide covering startup, health checks, logs, rolling back the image, and restoring sample data.",
+    "mastery": "Trace a request through a deployed release and mark where each service can fail. Measure p50 (median), p95, and error rate under the same load before and after one change. Practice deploying a broken release, rolling back, and restoring a backup into a new volume. Measure recovery time and identify which changes since the last backup could be lost.",
+    "outcome": "Recreate an environment from saved configuration, use evidence to locate a proxy, app, or database failure, and hand over release and recovery instructions.",
+    "assessment": "Have someone deploy on a fresh machine using your guide. Check that the release passes a read/write test and that the restored backup contains all sample data. For mastery, report the test load, sample size, latency percentiles, and recovery time. Explain one limit of the measurement.",
+    "teaching": [
+      "Slides · Draw Browser → Nginx → API → Database. Place a volume beside the database. Swap out the container card while leaving the volume card in place.",
+      "Lab · Create a task named “Study session” and record its ID. Replace the container and find the task by ID. Restore a backup to an empty volume and look it up again.",
+      "Quiz · What can you restore if the disk holding both the volume and its only backup fails? Answer: recovery needs a consistent copy stored separately from that disk. Test it by performing a restore."
+    ],
+    "resources": [
+      [
+        "Beginner · Practice the command line, permissions, and processes with Linux Journey.",
+        "https://linuxjourney.com/"
+      ],
+      [
+        "Beginner · Learn images, containers, and volumes in Docker Docs. Run an app with several services.",
+        "https://docs.docker.com/get-started/"
+      ],
+      [
+        "Beginner · Find Azure Fundamentals on Microsoft Learn. Match compute, storage, and networking resources to your local diagram.",
+        "https://learn.microsoft.com/training/"
+      ],
+      [
+        "Go deeper · Use the shell and version control lessons from MIT Missing Semester to automate checks before a release.",
+        "https://missing.csail.mit.edu/"
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Advanced Topics",
+    "objective": "Choose a question you can test, build a prototype, compare it with a simple starting approach (a baseline), and explain how far your results apply.",
+    "topics": [
+      "Web and mobile development: interfaces, state, and offline use",
+      "Backend and distributed systems: queues, retries, and consistency",
+      "Data engineering: extract, transform, load (ETL), quality checks, and repeat runs",
+      "Data science and machine learning: statistics, data splits, and evaluation",
+      "Large language models (LLMs) and retrieval-augmented generation (RAG): retrieval, citations, and evaluation",
+      "Cybersecurity: threat modeling and defensive design",
+      "Research: mixed-integer linear programming, large neighborhood search, and repeatable experiments"
+    ],
+    "notes": [
+      "Web and mobile development · After software engineering, build a task dashboard. On the web, operate it using only the keyboard, then time how long a large list takes to appear. On mobile, save a draft locally and close and reopen the app offline. Write down how you choose the final version when two devices edit the same task.",
+      "Backend and distributed systems · After networking, databases, and infrastructure, move reminders into a queue. A worker can finish a reminder and stop before acknowledging the message, so the queue delivers it again. Give the reminder a stable key and enforce uniqueness when saving the result. Feed in two messages with that key and count the stored results.",
+      "Data engineering · After SQL and programming, load task completion logs into an events table and summarize the results by week. Choose an event key so running a batch again keeps the same row count. Track duplicates, missing fields, and late events. Submit the input, queries, expected row counts, and summary table.",
+      "Data science and machine learning · After probability, linear algebra, and data handling, try predicting which tasks will be late. Train on earlier data and evaluate on a later period. Use only facts available at prediction time. Compare against a simple rule such as flagging tasks near their deadline. Report precision (how often an alert is right), recall (how many late tasks you catch), and the cost of a false alert.",
+      "LLMs and RAG · Split your notes into passages with source IDs and page numbers. A retriever selects a few using keywords or vector similarity. A language model receives the question and those passages and produces an answer with citations. Score two things separately: whether retrieval found the right passage, and whether the passage supports the answer. Include questions outside the notes to see whether the system recognizes missing evidence.",
+      "Cybersecurity · After networking, operating systems, and software engineering, draw the trust boundaries around the API and database. List the data to protect, who may read it, and the impact of a leak. Give each service only the permissions it needs, keep secrets out of Git, check permission for each action, and verify the permissions table with sample accounts. Submit your diagram and defensive test results.",
+      "Research · After discrete math, probability, and algorithms, study task assignment with capacity limits. Let a binary variable xᵢⱼ say whether person i gets task j. Give each task to exactly one person and keep each person's total workload within capacity. Minimize total linear cost. Large neighborhood search (LNS) keeps part of a feasible solution, reopens some choices, and looks for a better way to fill them in. Use an independent constraint checker to catch low-cost solutions that break the rules."
+    ],
+    "exercise": "Choose a branch from the notes. Before coding, write down the question, inputs, outputs, and one metric. For RAG, create 12 questions about five documents you wrote. Label the answer passage for eight and mark four as outside the documents. Run keyword retrieval and count how often the right passage is in the first three results.",
+    "project": "Build one product in your chosen branch. For example, make a RAG chatbot that answers Vietnamese-language questions about your own documents. Include a passage ID the reader can check and say when the evidence is missing. Submit labeled questions, a table separating retrieval errors from answer-writing errors, a demo, instructions for repeating the run, and three examples explaining a success or failure.",
+    "mastery": "If you have studied MILP and LNS, compare a greedy solution, a MILP solver, and LNS on the same problems, machine, and time budget. Record solver status, best feasible solution, any bound, runtime, and the spread across random seeds. Keep evaluation data separate from tuning data. For RAG, change one factor such as passage length. Use the same questions and examine every answer whose result changes.",
+    "outcome": "Build a portfolio for one specialty with a working product, evaluation criteria, measurements, an analysis of one failure, and a next research or engineering question.",
+    "assessment": "Have someone run the prototype on a new input, reproduce your baseline, and find evidence for your conclusion. For RAG, report how many of the eight answerable questions retrieve the right source in the top three, how many answers cite supporting evidence, and how many of the four out-of-scope questions the system correctly declines. For optimization, check every reported solution against the constraints and state the compute budget and number of runs.",
+    "teaching": [
+      "Slides · Put a question on the left and three note cards on the right. Circle the ID of the card that contains evidence. Write a short answer with its source ID.",
+      "Lab · One learner picks a card. A partner answers using only that card. Replace a relevant card with a distracting one and identify the step where the error first appears.",
+      "Quiz · The retriever found the right passage, but the chatbot gave the wrong answer. What should you check next? Answer: compare each claim with the passage supplied to the model, then check how the model interpreted and cited it."
+    ],
+    "resources": [
+      [
+        "Beginner · Use MDN Learn for semantic HTML, forms, and accessibility in the web branch.",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+      ],
+      [
+        "Beginner · Build your first screen in Android Basics with Compose, then move on to local storage.",
+        "https://developer.android.com/courses/android-basics-compose/course"
+      ],
+      [
+        "Go deeper · Study replication and fault tolerance in MIT 6.5840 to analyze queue behavior.",
+        "https://pdos.csail.mit.edu/6.5840/"
+      ],
+      [
+        "Go deeper · Read Common pitfalls in scikit-learn and design a check for data leakage.",
+        "https://scikit-learn.org/stable/common_pitfalls.html"
+      ],
+      [
+        "Go deeper · Use Microsoft Learn to identify the retrieval and generation steps in a RAG system.",
+        "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+      ],
+      [
+        "Go deeper · Model task assignment with mixed-integer programming using Google OR-Tools.",
+        "https://developers.google.com/optimization/mip"
+      ]
+    ]
+  }
+]

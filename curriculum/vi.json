@@ -1,0 +1,356 @@
+[
+  {
+    "id": 1,
+    "label": "Máy tính và thông tin",
+    "title": "Nền tảng máy tính",
+    "objective": "Theo dấu một bức ảnh từ ổ đĩa vào RAM, qua CPU rồi trở lại ổ đĩa khi lưu. Giải thích cách một dãy bit biểu diễn số, chữ hoặc màu.",
+    "topics": [
+      "Phần cứng và phần mềm",
+      "CPU, RAM, lưu trữ và thiết bị vào/ra",
+      "Hệ điều hành và ứng dụng",
+      "Bit, byte, hệ nhị phân và hệ 16",
+      "Unicode, UTF-8 và điểm ảnh RGB",
+      "Dung lượng, độ trễ và băng thông"
+    ],
+    "notes": [
+      "Khi mở ảnh, ứng dụng yêu cầu hệ điều hành đọc tệp vào bộ nhớ để giải mã. CPU thực hiện lệnh xử lý, còn bộ xử lý đồ họa có thể hỗ trợ hiển thị. Khi lưu, ứng dụng ghi phiên bản mới xuống ổ đĩa. Nếu đóng ứng dụng trước khi lưu, thay đổi trong RAM có thể mất.",
+      "Mỗi vị trí trong số nhị phân có trọng số là một lũy thừa của 2. Dãy 01000001 có giá trị 65 khi đọc như số nguyên không dấu và biểu diễn chữ A trong ASCII. Một byte gồm tám bit nên có 256 mẫu. UTF-8 dùng từ một đến bốn byte cho một điểm mã Unicode.",
+      "Một pixel là một ô màu. Ảnh 2 × 2 có hai hàng, mỗi hàng hai ô, tổng cộng bốn pixel. Trong RGB 8 bit/kênh, mỗi ô lưu ba số từ 0 đến 255, lần lượt cho ánh sáng đỏ, lục và lam. Ô vàng (255, 255, 0) dùng một byte cho mỗi số, kể cả số 0. Ô vàng cần 3 byte; bốn ô cần 3 + 3 + 3 + 3 = 12 byte cho phần điểm ảnh thô. Nếu vẽ thêm một cột, ảnh có 3 × 2 = 6 ô và cần 18 byte.",
+      "Ảnh RGB 100 × 100 có ba kênh, mỗi kênh một byte, nên cần 30.000 byte cho điểm ảnh. Nén và thông tin mô tả ảnh hưởng đến kích thước tệp. Một MB là 1.000.000 byte, một MiB là 1.048.576 byte. Độ trễ đo thời gian chờ, còn băng thông đo lượng dữ liệu truyền được trong một đơn vị thời gian."
+    ],
+    "exercise": "Ghi mẫu CPU, dung lượng RAM và ổ đĩa của máy. So bộ nhớ sử dụng trước và sau khi mở ảnh lớn. Nhận diện linh kiện qua ảnh tháo máy đúng mẫu hoặc máy thực hành đã ngắt nguồn. Tạo hai tệp UTF-8 chứa A và ế, không xuống dòng ở cuối, rồi so số byte.",
+    "project": "Lập hồ sơ máy tính một trang với sơ đồ linh kiện, kết quả đo và đường đi của bức ảnh. So kích thước điểm ảnh đã tính với kích thước tệp và giải thích chênh lệch.",
+    "mastery": "Tính dung lượng ảnh RGBA 1920 × 1080 với tám bit mỗi kênh rồi kiểm tra bằng chương trình. Đo thời gian đọc một tệp nhiều lần. Giải thích tác động có thể có của bộ nhớ đệm và một điều chưa thể kết luận từ phép đo.",
+    "outcome": "Đọc thông số máy, ước lượng dung lượng dữ liệu thô và chỉ ra nơi dữ liệu được giữ trong từng bước.",
+    "assessment": "Đổi 13 thành 1101 và giải thích trọng số từng bit. Chứng minh ảnh RGBA trên cần 8.294.400 byte. Chỉ bước lưu bền trên sơ đồ và nêu một lý do kích thước tệp khác kích thước điểm ảnh.",
+    "teaching": [
+      "Slide · Vẽ SSD → RAM ↔ CPU. Cho học viên lần theo đường mở ảnh rồi thêm mũi tên từ RAM về SSD khi lưu.",
+      "Thực hành · Dùng bốn thẻ 8, 4, 2, 1 để biểu diễn 5, 10 và 13. Đọc mẫu thẻ bạn học tạo.",
+      "Quiz · Ảnh RGB 2 × 2 với một byte mỗi kênh cần bao nhiêu byte cho điểm ảnh? Đáp án: 4 × 3 = 12 byte."
+    ],
+    "resources": [
+      "Người mới · Xem CS50x tuần 0 đến phần biểu diễn số, chữ và ảnh bằng bit.",
+      "Đào sâu · Dựng cổng NOT và AND từ NAND trong dự án 1 của Nand2Tetris. Thử mọi tổ hợp đầu vào."
+    ]
+  },
+  {
+    "id": 2,
+    "label": "Tư duy và lập trình",
+    "title": "Tư duy tính toán và lập trình",
+    "objective": "Chuyển yêu cầu bằng lời thành thuật toán có đầu vào, đầu ra và trường hợp biên. Viết lời giải bằng Python rồi đối chiếu với kết quả tính tay.",
+    "topics": [
+      "Chia nhỏ vấn đề và chọn chi tiết cần thiết",
+      "Mã giả và lưu đồ",
+      "Biến, kiểu dữ liệu, điều kiện và vòng lặp",
+      "Hàm và phạm vi biến",
+      "Danh sách, từ điển và chuỗi",
+      "Tệp JSON, ngoại lệ, gỡ lỗi và kiểm thử"
+    ],
+    "notes": [
+      "Bắt đầu bằng ví dụ nhỏ tính được bằng tay. Để lọc việc chưa xong, duyệt danh sách có mã, tên và trạng thái. Sau mỗi lượt, kết quả phải chứa đúng các việc chưa xong đã duyệt. Dùng quy tắc này để kiểm tra cả danh sách rỗng.",
+      "Hãy đóng vai vòng lặp với ba việc: mã 11 chưa xong, mã 12 đã xong, mã 13 chưa xong. Bắt đầu với []. Sau việc 11, kết quả là [11]. Việc 12 đã xong nên kết quả vẫn là [11]. Việc 13 chưa xong nên kết quả thành [11, 13]. Chỉ trả kết quả sau khi đã xét hết. Nếu trả ngay ở lượt đầu, mã 13 sẽ không xuất hiện.",
+      "Trong Python, biến tham chiếu đến đối tượng. Sau b = a với a là danh sách, thêm phần tử qua b cũng làm danh sách mà a trỏ tới thay đổi. Hàm lọc có thể tạo danh sách mới để giữ nguyên đầu vào. Tách việc lọc, đọc tệp và hiển thị để dễ kiểm thử.",
+      "Tệp chưa có có thể là lần chạy đầu. Danh sách rỗng hợp lệ nghĩa là chưa có việc. Nếu JSON bị hỏng, báo lỗi và giữ tệp gốc để người dùng sửa. Lưu dữ liệu rồi mở lại ở phiên khác để kiểm tra."
+    ],
+    "exercise": "Vẽ lưu đồ đánh dấu hoàn tất rồi chạy tay với danh sách rỗng, mã đúng và mã không tồn tại. Viết hàm lọc việc chưa xong. Dự đoán kết quả và kiểm tra đầu vào vẫn nguyên vẹn.",
+    "project": "Xây chương trình dòng lệnh để thêm, liệt kê và hoàn tất việc theo mã ổn định. Lưu JSON giữa các phiên. Viết ví dụ tạo hai việc trùng tên, hoàn tất một việc và mở lại danh sách.",
+    "mastery": "Dùng dự án Python hoặc Java cũ để tách nghiệp vụ khỏi thao tác tệp. Viết test tái hiện một lỗi trạng thái và giữ làm test hồi quy. Thiết kế cách ghi tệp tạm rồi thay tệp đích trên cùng hệ thống tệp. Giải thích kết quả nếu bị dừng giữa chừng.",
+    "outcome": "Viết chương trình nhỏ có lưu dữ liệu, đọc được lỗi khi chạy và chuyển yêu cầu thành kiểm thử lặp lại được.",
+    "assessment": "Chứng minh ba lệnh hoạt động qua hai phiên. Thử danh sách rỗng, tên trùng và mã sai. Làm hỏng một bản sao JSON và xác nhận chương trình báo lỗi, giữ nguyên tệp. Giải thích khi nào vòng tìm việc dừng.",
+    "teaching": [
+      "Slide · Đặt ba thẻ việc có mã khác nhau cạnh lưu đồ “Đã xong?” và mã giả cho vòng lặp.",
+      "Thực hành · Một người đọc hướng dẫn, người còn lại lọc thẻ. Đổi vai và thử danh sách rỗng trước khi chạy Python.",
+      "Quiz · Tìm theo tên khi hai việc trùng tên sẽ cập nhật việc nào? Đáp án phụ thuộc thứ tự tìm. Dùng mã duy nhất để chọn đúng việc."
+    ],
+    "resources": [
+      "Người mới · Học hàm, điều kiện, vòng lặp, kiểm thử và thao tác tệp trong CS50P.",
+      "Đào sâu · Đối chiếu thiết kế với các mục cấu trúc dữ liệu, vào/ra và ngoại lệ trong Python Tutorial."
+    ]
+  },
+  {
+    "id": 3,
+    "label": "Toán cho khoa học máy tính",
+    "title": "Toán học cho khoa học máy tính",
+    "objective": "Biểu diễn điều kiện bằng logic, chứng minh tính chất rời rạc và dùng xác suất hoặc đại số tuyến tính để mô hình hóa quyết định.",
+    "topics": [
+      "Mệnh đề, lượng từ và bảng chân trị",
+      "Tập hợp, quan hệ và hàm",
+      "Đếm, quy nạp và phản ví dụ",
+      "Đồ thị và quan hệ tiên quyết",
+      "Xác suất có điều kiện, độc lập và kỳ vọng",
+      "Vector, tích vô hướng và nhân ma trận"
+    ],
+    "notes": [
+      "Gọi P là tập tiên quyết, D là tập đã hoàn thành. Điều kiện mở khóa là P ⊆ D. Nếu P rỗng, mọi D đều đạt. Phủ định của “mọi điều kiện đều đạt” là “có ít nhất một điều kiện chưa đạt”. Nhầm “mọi” với “một” có thể mở khóa quá sớm.",
+      "Với A dài 2 giờ được 3 điểm và B dài 3 giờ được 4 điểm, chọn cả hai dùng 2 + 3 = 5 giờ và đạt 3 + 4 = 7 điểm. Lịch này khả thi khi ngân sách là 5 giờ. Để gọi nó là tối ưu, hãy so với mọi lịch khả thi khác. Ví dụ, A và C tổng cộng 9 điểm nhưng cần 6 giờ, nên phải loại trước khi so điểm.",
+      "Quy nạp cần cơ sở và bước chuyển. Tập rỗng có một tập con. Thêm phần tử mới vào tập n phần tử sẽ nhân đôi số tập con vì mỗi tập cũ có hai lựa chọn: lấy hoặc bỏ phần tử mới. Số tập con tăng từ 2ⁿ lên 2⁽ⁿ⁺¹⁾.",
+      "Bốn thẻ gồm hai thẻ Toán và hai thẻ Mạng, mỗi thẻ có cơ hội được rút như nhau. Biết đã rút thẻ Toán thì chỉ còn hai khả năng. Nếu đã ôn một thẻ Toán, xác suất thẻ đó đã ôn là 1/2. Để tính kỳ vọng, nhân từng giá trị với xác suất rồi cộng. Kỳ vọng của tổng bằng tổng kỳ vọng cả khi các biến phụ thuộc nhau.",
+      "Vector x = (1, 0, 1) chọn buổi đầu và buổi cuối. Với thời lượng h = (2, 3, 4), tích vô hướng h·x bằng 6 giờ. Mỗi hàng trong ma trận A có thể đo một tài nguyên để Ax cho nhiều kết quả cùng lúc. Các số hạng trong từng hàng phải cùng đơn vị."
+    ],
+    "exercise": "Lập bảng chân trị cho điều kiện đã học cả A và B. Liệt kê các tập con của ba buổi và kiểm bằng quy nạp. Tự lập bảng thẻ đã ôn, tính xác suất theo môn rồi nhân tay ma trận 2 × 3 với vector chọn buổi.",
+    "project": "Lập lịch trong 5 giờ với thời lượng (2, 3, 4) và điểm (3, 4, 6). Liệt kê tám cách chọn, tính giờ và điểm. In các lịch khả thi cùng lịch tốt nhất rồi đối chiếu bằng Python.",
+    "mastery": "Dùng biến nhị phân và ràng buộc xⱼ ≤ xᵢ nếu buổi j cần buổi i. Kiểm mô hình quy hoạch tuyến tính nguyên hỗn hợp (MILP) bằng vét cạn bộ nhỏ. Thử tìm kiếm lân cận lớn (LNS) trên bộ lớn, ghi nghiệm khả thi, thời gian, seed và cận. Chỉ kết luận tối ưu khi cận chứng minh được hoặc đã vét cạn.",
+    "outcome": "Viết yêu cầu thành ký hiệu, dùng phản ví dụ để bác bỏ mệnh đề sai và giải thích từng hệ số trong mô hình.",
+    "assessment": "Chứng minh có tám tập con. Dùng bảng để chứng minh hai buổi đầu đạt tối ưu 7 điểm trong 5 giờ. Viết điều kiện hai tiên quyết và phản ví dụ khi thay AND bằng OR. Giải thích mẫu số của xác suất có điều kiện.",
+    "teaching": [
+      "Slide · Vẽ tập yêu cầu và tập đã học. Dùng ba ô bật/tắt để chọn thẻ buổi học và tính giờ.",
+      "Thực hành · Chia tám lịch cho các nhóm tính giờ, điểm và chứng minh không sót lịch.",
+      "Quiz · B cần A. Nếu xB = 0 thì xA phải bằng 0 không? Không. Điều kiện xB ≤ xA cho phép (1, 0)."
+    ],
+    "resources": [
+      "Người mới · Làm ví dụ về mệnh đề, tập hợp, đếm và xác suất trong giáo trình mở MIT 6.042J.",
+      "Đào sâu · Học hệ phương trình và nhân ma trận ở phần I của MIT 18.06SC. Diễn giải từng hàng trong mô hình lịch học."
+    ]
+  },
+  {
+    "id": 4,
+    "label": "Cấu trúc dữ liệu và giải thuật",
+    "title": "Cấu trúc dữ liệu và giải thuật",
+    "objective": "Chọn cấu trúc dữ liệu theo thao tác cần thực hiện, giải thích tính đúng và dự đoán chi phí khi đầu vào tăng.",
+    "topics": [
+      "Mảng, danh sách liên kết và chi phí đọc, chèn, xóa",
+      "Stack, queue, bảng băm, va chạm và hệ số tải",
+      "Cây tìm kiếm, heap, đồ thị, BFS và DFS",
+      "Sắp xếp, tìm kiếm nhị phân và bất biến vòng lặp",
+      "Tham lam, quy hoạch động và phản ví dụ",
+      "Độ phức tạp thời gian, bộ nhớ, trường hợp xấu nhất và chi phí khấu hao"
+    ],
+    "notes": [
+      "Mảng cho phép tính địa chỉ từ chỉ số, nhưng chèn vào đầu mảng đặc phải dời các phần tử. Danh sách liên kết chỉ cần đổi vài liên kết khi đã biết vị trí. Phải tính cả thời gian tìm vị trí đó.",
+      "Stack lấy phần tử mới nhất trước, phù hợp cho quay lui. Queue lấy phần tử cũ nhất trước, giúp BFS thăm từng lớp. Với danh sách kề và đánh dấu ngay khi đưa đỉnh vào hàng, BFS dùng O(V + E) thời gian và tìm được đường ít cạnh nhất trên đồ thị không trọng số.",
+      "Hàm băm chọn vùng tra cứu. Khi va chạm, cần so sánh khóa. Chi phí kỳ vọng O(1) phụ thuộc phân bố khóa và hệ số tải. Cây tìm kiếm cân bằng hỗ trợ truy vấn khoảng và giữ chi phí tìm O(log n).",
+      "Với đồng 1, 3, 4 và tổng 6, lấy đồng lớn nhất trước dùng ba đồng trong khi 3 + 3 chỉ cần hai. Quy hoạch động đặt d[0] = 0 rồi chọn d[s] nhỏ nhất trong các giá trị 1 + d[s − c] với đồng c hợp lệ và tổng trước đạt được. Với k mệnh giá và tổng S, chi phí là O(kS) thời gian, O(S) bộ nhớ."
+    ],
+    "exercise": "Truy vết stack và queue trên giấy, dùng bảng băm đếm tần suất rồi cài tìm kiếm nhị phân. Thử mảng rỗng, khóa trùng, khóa vắng, khóa ở hai đầu. Đếm số phép so sánh khi tăng gấp đôi đầu vào.",
+    "project": "Tìm đường ít chặng giữa các phòng học. Đọc danh sách cạnh, dựng danh sách kề, lưu đỉnh cha khi chạy BFS rồi in đường đi. Nộp sơ đồ, mã và test cho cùng một phòng, chu trình và đích không tới được.",
+    "mastery": "Thiết kế hai cách giải bài xếp lịch hoặc đổi tiền. Tìm phản ví dụ cho một quy tắc chọn nhanh và so với vét cạn trên bộ nhỏ. Đo thời gian, bộ nhớ và nêu kích thước đầu vào phù hợp từng cách.",
+    "outcome": "Mô hình hóa bài toán, kiểm thử lời giải và nêu các giả thiết bảo đảm kết quả đúng.",
+    "assessment": "Phục dựng đường BFS ngắn nhất trên đồ thị mới, giải thích tập đã thăm và suy ra cận thời gian từ số lượt xét đỉnh, cạnh. Mức nâng cao cần chỉ ra một thay đổi làm mất bảo đảm tối ưu.",
+    "teaching": [
+      "Slide · Vẽ A–B–D và A–C–E–D, tô từng lớp từ A rồi truy ngược đỉnh cha từ D.",
+      "Thực hành đôi · Một người giữ thẻ đỉnh trong hàng đợi, người kia đánh dấu đã thấy. Thêm cạnh B–C và giải thích vì sao không xếp trùng đỉnh.",
+      "Quiz · Nếu mỗi cạnh tốn thời gian khác nhau, BFS có tìm đường nhanh nhất? BFS tối thiểu hóa số cạnh. Hai cạnh nhanh có thể mất ít thời gian hơn một cạnh chậm."
+    ],
+    "resources": [
+      "Người mới · Xem tuần giải thuật và cấu trúc dữ liệu của CS50x rồi tự truy vết một phép tìm.",
+      "Đào sâu · Làm bài tìm kiếm đồ thị và quy hoạch động trong MIT 6.006 trước khi xem lời giải."
+    ]
+  },
+  {
+    "id": 5,
+    "label": "Kiến trúc và hệ điều hành",
+    "title": "Kiến trúc máy tính và hệ điều hành",
+    "objective": "Theo dấu một lệnh máy khi nó cập nhật thanh ghi. Giải thích cách hệ điều hành chia CPU, bảo vệ bộ nhớ và lưu dữ liệu.",
+    "topics": [
+      "Cổng logic, bộ cộng, ALU, thanh ghi và chu trình lệnh",
+      "Tập lệnh, hợp ngữ, mã máy, cache và RAM",
+      "Kernel, lời gọi hệ thống, tiến trình, luồng và lập lịch",
+      "Địa chỉ ảo, phân trang, lỗi trang và bộ nhớ thường trú",
+      "Hệ thống tệp, thư mục, bộ đệm và ghi bền",
+      "Đồng thời, tranh chấp, mutex và deadlock"
+    ],
+    "notes": [
+      "Cổng logic xử lý bit theo bảng chân trị. ALU tính kết quả từ đầu vào hiện tại, còn thanh ghi giữ giá trị qua nhịp đồng hồ. Bộ đếm chương trình trỏ đến lệnh cần lấy. Bộ điều khiển giải mã, chọn đường dữ liệu rồi CPU cập nhật thanh ghi hoặc bộ nhớ.",
+      "Tiến trình có không gian địa chỉ ảo và tài nguyên do kernel quản lý. Các luồng trong cùng tiến trình chia sẻ dữ liệu nhưng có ngăn xếp và trạng thái thực thi riêng. Chương trình dùng lời gọi hệ thống để yêu cầu kernel đọc tệp hoặc tạo tiến trình theo quyền.",
+      "Bảng trang ánh xạ trang ảo sang khung nhớ vật lý. Khi thiếu trang, kernel có thể cấp khung hoặc nạp dữ liệu. RSS đo phần đang ở RAM, còn kích thước địa chỉ ảo có thể gồm cả vùng chỉ đặt chỗ. Dữ liệu ghi tệp có thể còn trong bộ đệm. Cam kết lưu bền phụ thuộc bước đồng bộ và hệ thống lưu trữ.",
+      "Hai luồng tăng cùng một biến có thể đọc cùng giá trị cũ rồi ghi cùng kết quả, làm mất một lượt tăng. Mutex bảo vệ chuỗi đọc–sửa–ghi. Giữ nhiều khóa theo thứ tự khác nhau có thể gây vòng chờ vô hạn. Thống nhất thứ tự lấy khóa giúp tránh vòng chờ."
+    ],
+    "exercise": "Trên Linux, chạy sleep 60 ở nền và dùng ps xem PID, PID cha và trạng thái. Đo RSS trước và sau khi chương trình Python cấp phát rồi giữ một bytearray 16 MiB. Tạo tệp, đọc lại sau khi chương trình thoát và vẽ các lớp đã đi qua.",
+    "project": "Lập sổ quan sát một tiến trình của bạn, ghi lệnh chạy, cây cha–con, RSS và các tệp mở trong /proc/PID/fd. Vẽ đường đi của một lần ghi tệp và dự đoán dữ liệu còn lại sau khi thoát.",
+    "mastery": "Viết hai bộ đếm đa luồng bằng Java hoặc C++, một dùng mutex, một dùng biến nguyên tử. Đối chiếu số lần tăng, đo khi thêm luồng và giải thích tranh chấp. Truy vết đoạn hợp ngữ Hack để nối phép cộng với thanh ghi.",
+    "outcome": "Phân biệt CPU bận và áp lực bộ nhớ bằng số đo, vẽ ranh giới ứng dụng/kernel và chỉ rõ dữ liệu chia sẻ giữa các luồng.",
+    "assessment": "Dự đoán trạng thái tiến trình đang ngủ, giải thích chênh lệch giữa địa chỉ ảo và RSS, vẽ lịch xen kẽ làm mất cập nhật. Dùng số đo bảo vệ lựa chọn đồng bộ và chỉ ra giới hạn thí nghiệm.",
+    "teaching": [
+      "Slide · Vẽ LOAD, ADD, STORE cạnh ba ô nhớ. Vẽ hai luồng cùng đọc 4 và khoanh ba bước cần khóa.",
+      "Thực hành · Hai người cùng đọc số trên bảng, cộng một trên giấy và ghi lại. Thử lại khi chỉ người cầm thẻ khóa được làm cả ba bước.",
+      "Quiz · Hai luồng cùng đọc 4 và cùng ghi 5. Tổng tăng bao nhiêu? Chỉ tăng 1 vì hai lần ghi cùng giá trị."
+    ],
+    "resources": [
+      "Người mới · Dùng CPU Emulator trong dự án 4 của Nand2Tetris để theo dõi thanh ghi qua mỗi lệnh.",
+      "Đào sâu · Đọc các chương OSTEP về tiến trình, không gian địa chỉ, khóa và hệ thống tệp rồi làm bài mô phỏng."
+    ]
+  },
+  {
+    "id": 6,
+    "label": "Mạng máy tính và Internet",
+    "title": "Mạng máy tính và Internet",
+    "objective": "Theo dấu yêu cầu web qua mạng cục bộ đến Internet. Tính địa chỉ mạng và chọn đúng lớp để kiểm tra khi kết nối lỗi.",
+    "topics": [
+      "Mô hình OSI, TCP/IP và đóng gói",
+      "Ethernet, MAC, ARP, switch và router",
+      "IPv4, subnet mask, CIDR, gateway và DHCP",
+      "IP, TCP, UDP, cổng và socket",
+      "DNS, HTTP, HTTPS và TLS",
+      "Bảo vệ kết nối, kiểm tra chứng chỉ và quyền truy cập dịch vụ"
+    ],
+    "notes": [
+      "Các lớp mạng lần lượt đóng gói dữ liệu. Trong LAN Ethernet, switch chuyển frame theo địa chỉ MAC. Router chọn chặng kế tiếp theo tiền tố IP đích. Gói thường được đặt vào frame mới sau mỗi router. OSI gọi tên các chức năng, TCP/IP mô tả bộ giao thức thực tế.",
+      "Với 192.168.10.0/26, sáu bit cuối tạo 64 địa chỉ. .0 là địa chỉ mạng, .63 là broadcast, .1–.62 dành cho host. Tiền tố giúp host quyết định gửi trực tiếp hay qua gateway. DHCP có thể cấp địa chỉ, tiền tố, gateway và máy chủ DNS.",
+      "DNS tra bản ghi theo tên. A và AAAA cung cấp địa chỉ IP. Với HTTPS qua HTTP/1.1 hoặc HTTP/2, máy khách mở TCP rồi dùng TLS để kiểm chứng máy chủ và bảo vệ dữ liệu. HTTP/3 dùng QUIC trên UDP. Mã 404 cho thấy đã nhận được phản hồi ở lớp ứng dụng.",
+      "Thời gian yêu cầu gồm phân giải tên, kết nối, truyền và xử lý. Lần sau có thể dùng lại DNS, kết nối hoặc nội dung đệm. Giữ nguyên URL và điều kiện mạng, ghi trạng thái cache rồi đối chiếu biểu đồ thời gian trong trình duyệt."
+    ],
+    "exercise": "Chia 192.168.10.0/24 thành bốn mạng /26. Ghi địa chỉ mạng, broadcast và một gateway hợp lệ mỗi mạng. Mở thẻ Network trong trình duyệt, ghi URL, mã trạng thái, giao thức và thời gian chờ.",
+    "project": "Dựng hai LAN trong trình mô phỏng với một router và hai switch. Đặt máy khách ở 192.168.10.2/26, máy chủ web ở .66/26, cổng router ở .1 và .65. Đặt gateway cùng subnet cho từng máy, mở trang từ máy khách và lưu kết quả.",
+    "mastery": "Đo riêng thời gian DNS, kết nối và chờ byte đầu trên dịch vụ của mình. So ít nhất năm lượt truy cập và ghi điều kiện cache. Chỉ ra địa chỉ hoặc tên mà switch, router, ứng dụng dùng và chọn bước đáng tối ưu.",
+    "outcome": "Lập sơ đồ địa chỉ cho LAN nhỏ, kết nối hai subnet và diễn giải kết quả theo từng lớp.",
+    "assessment": "Tính đúng dải host của bốn subnet. Nhờ bạn dựng lại LAN theo tài liệu. Nếu IP dùng được nhưng tên miền không phân giải, nêu phép kiểm tra DNS và lý do.",
+    "teaching": [
+      "Slide · Vẽ laptop – switch – router – switch – server. Ghi IP đích lên gói, MAC chặng kế lên frame rồi vẽ frame mới sau router.",
+      "Thực hành · Dùng hai phong bì lồng nhau. Thay nhãn ngoài ở mỗi chặng và giữ nhãn đích bên trong.",
+      "Quiz · Khi .2/26 gửi đến .66, ARP tra MAC của ai? MAC của gateway trong LAN của .2 vì .66 thuộc subnet khác."
+    ],
+    "resources": [
+      "Người mới · Đọc bài về cách Internet hoạt động của MDN và vẽ đường đi giữa hai mạng.",
+      "Đào sâu · Làm bài subnet tương tác và Wireshark Labs với bản ghi mẫu của Kurose & Ross."
+    ]
+  },
+  {
+    "id": 7,
+    "label": "Cơ sở dữ liệu",
+    "title": "Cơ sở dữ liệu và quản lý dữ liệu",
+    "objective": "Biến yêu cầu nghiệp vụ thành mô hình dữ liệu, giữ ràng buộc khi cập nhật đồng thời và đọc kế hoạch thực thi truy vấn.",
+    "topics": [
+      "ERD, thực thể, số lượng liên kết, khóa chính và khóa ngoại",
+      "SQL, JOIN, GROUP BY, NULL và ràng buộc",
+      "Phụ thuộc hàm, chuẩn hóa và bất thường cập nhật",
+      "Chỉ mục B-tree, độ chọn lọc và EXPLAIN",
+      "Giao dịch, ACID, mức cô lập và phục hồi",
+      "NoSQL, mô hình tài liệu, nhúng và tham chiếu"
+    ],
+    "notes": [
+      "Mỗi hàng đăng ký nối người học với lớp. Khóa ghép (learner_id, class_id) ngăn đăng ký trùng. Nếu sao tên sang nhiều hàng thì đổi tên phải sửa nhiều bản. Lưu tên trong bảng người học, dùng khóa ngoại tham chiếu rồi JOIN khi đọc.",
+      "Chỉ mục B-tree sắp thứ tự khóa để tìm giá trị và khoảng. Khi cần gần hết hàng, quét tuần tự có thể rẻ hơn tra chỉ mục nhiều lần. Chỉ mục tốn dung lượng và tăng chi phí ghi. So loại scan, số hàng ước lượng và thực tế để giải thích kế hoạch.",
+      "Giao dịch gom thay đổi để commit hoặc rollback cùng nhau. Trong ACID, tính nguyên tử áp dụng cả nhóm. Tính nhất quán dựa vào ràng buộc và nghiệp vụ. Mức cô lập kiểm soát tương tác giữa các giao dịch. Tính bền vững bảo vệ dữ liệu đã commit theo cam kết lưu trữ.",
+      "Có thể nhúng dữ liệu thường được đọc cùng nhau, như các dòng của đơn hàng. Khi sao thông tin ở nhiều tài liệu, cần chọn nguồn cập nhật và cách đồng bộ. Chọn nhúng hay tham chiếu dựa trên kích thước, tần suất đổi và kiểu truy vấn."
+    ],
+    "exercise": "Tạo bảng người học, lớp và đăng ký. Dùng LEFT JOIN và đếm khóa người học phía đăng ký để tính sĩ số cả lớp rỗng. Thử đăng ký trùng và khóa ngoại sai.",
+    "project": "Thiết kế cơ sở dữ liệu lớp giới hạn chỗ. Nộp ERD, lệnh tạo bảng, dữ liệu mẫu và báo cáo chỗ còn lại. Trong một giao dịch, giảm chỗ bằng UPDATE với điều kiện còn chỗ. Chỉ thêm đăng ký khi cập nhật đúng một hàng. Rollback cả giao dịch nếu thêm thất bại.",
+    "mastery": "Mở hai phiên SQL để cùng lấy chỗ cuối. Ghi trình tự rồi kiểm số chỗ và đăng ký. Tạo bộ dữ liệu lớn phân bố lệch, so EXPLAIN ANALYZE của SELECT trước và sau khi thêm chỉ mục. Giải thích vì sao vẫn có thể quét bảng.",
+    "outcome": "Tạo schema có ràng buộc, viết báo cáo JOIN, bảo toàn số chỗ và dùng kế hoạch thực thi để đánh giá chỉ mục.",
+    "assessment": "Báo cáo phải có lớp rỗng, đăng ký trùng không mất chỗ và chỉ một yêu cầu lấy được chỗ cuối. Mức nâng cao cần giải thích cơ chế giữ bất biến và chi phí ghi của chỉ mục.",
+    "teaching": [
+      "Slide · Vẽ hai người, hai lớp và thẻ đăng ký nối từng cặp. Xếp thẻ thành bảng có hai cột khóa ngoại.",
+      "Thực hành · Phát một vé cho chỗ cuối. Cho hai người cùng đọc “còn một chỗ” rồi ghi đăng ký. Thử lại khi kiểm tra và lấy vé trong cùng một lượt độc quyền.",
+      "Quiz · COUNT(enrollment.learner_id) sau LEFT JOIN trả gì với lớp rỗng? Bằng 0 vì COUNT theo cột bỏ qua NULL."
+    ],
+    "resources": [
+      "Người mới · Làm bài về bảng, JOIN, tổng hợp, khóa ngoại và giao dịch trong PostgreSQL Tutorial.",
+      "Đào sâu · Sau khi có dự án SQL chạy được, học chỉ mục, lập kế hoạch truy vấn và điều khiển đồng thời trong CMU 15-445."
+    ]
+  },
+  {
+    "id": 8,
+    "label": "Kỹ nghệ phần mềm",
+    "title": "Kỹ nghệ phần mềm",
+    "objective": "Chuyển yêu cầu “ai chỉ quản lý việc của người đó” thành hợp đồng API, quy tắc trong mã và kiểm thử chạy lại được.",
+    "topics": [
+      "OOP, đóng gói và bất biến",
+      "SOLID, tách trách nhiệm và mẫu Strategy",
+      "Biểu đồ lớp và tuần tự UML",
+      "Git, nhánh tính năng, review và tích hợp",
+      "REST API, kiểm tra đầu vào, xác thực và phân quyền",
+      "Kiểm thử đơn vị, tích hợp và đầu cuối"
+    ],
+    "notes": [
+      "Bắt đầu với một bất biến: việc đã hoàn tất phải có thời điểm hoàn tất. Phương thức complete() có thể cập nhật cả hai trường. Giữ quy tắc trong lớp nghiệp vụ, để HTTP handler chuyển JSON thành lời gọi. Nhờ đó có thể kiểm thử quy tắc riêng.",
+      "Theo yêu cầu sửa việc từ trình duyệt qua xác thực, bộ xử lý, dịch vụ và kho dữ liệu. Phiên cho biết ai đang gửi. Kiểm tra quyền cần xét hành động, mã người dùng và chủ chính bản ghi. Dùng thư viện phiên và hàm băm mật khẩu chuyên dụng.",
+      "Áp dụng SOLID khi có lý do thay đổi. Nếu việc thường và khẩn có quy tắc hạn khác nhau, Strategy cho phép thay quy tắc qua một giao diện. Kiểm bằng ví dụ cho cả hai. Một quy tắc ổn định có thể chỉ cần một hàm nhỏ.",
+      "Hợp đồng API quy định phương thức, đường dẫn, dữ liệu và kết quả. Với POST /tasks, nêu trường bắt buộc và mã 201 khi tạo thành công. Test đơn vị kiểm trạng thái. Test tích hợp dùng database thử. Test đầu cuối đi qua đăng nhập, tạo việc và tải lại trang."
+    ],
+    "exercise": "Tạo tài khoản Alex và Ben. Lập bảng quyền xem, sửa, xóa việc của Alex cho khách, Alex và Ben. Viết test cho từng ô. Dùng nhánh Git đổi một quy tắc, chạy lại test và giải thích thay đổi trong commit.",
+    "project": "Đưa trình quản lý việc lên web với phiên đăng nhập, thêm và hoàn tất việc, lưu SQL. Bàn giao sơ đồ tuần tự, hợp đồng ba endpoint, dữ liệu mẫu, hướng dẫn chạy và bộ test. Người mới có thể dùng một trang HTML.",
+    "mastery": "Từ API cũ, lần theo yêu cầu qua controller, service và giao dịch. Thiết kế xử lý hai yêu cầu sửa cùng phiên bản, chẳng hạn dùng trường phiên bản và cập nhật có điều kiện. Kiểm bằng hai giao dịch và so với dùng khóa.",
+    "outcome": "Người khác có thể lấy mã, chạy test và đăng nhập hai tài khoản để xác nhận mỗi tài khoản chỉ sửa được dữ liệu được phép.",
+    "assessment": "Dữ liệu còn sau khi khởi động lại, yêu cầu sai có lỗi rõ, kết quả khớp bảng quyền và nghiệp vụ có test riêng. Mức nâng cao cần chứng minh chỉ một trong hai cập nhật cùng phiên bản thành công và giải thích phản hồi còn lại.",
+    "teaching": [
+      "Slide · Vẽ Người dùng → API → Cơ sở dữ liệu. Gắn chủ sở hữu lên thẻ việc và tô màu bảng quyền.",
+      "Thực hành đôi · Một bạn đóng vai API. Bạn kia đưa phiếu người dùng, hành động và chủ sở hữu. Kiểm quyền trước khi đổi thẻ.",
+      "Quiz · Ben đã đăng nhập có được hoàn tất việc của Alex? Không. Phiên xác thực Ben, còn quy tắc chủ sở hữu từ chối thao tác."
+    ],
+    "resources": [
+      "Người mới · Đọc phần lập trình hướng đối tượng trên Dev.java và mô hình hóa một việc bằng lớp.",
+      "Người mới · Làm theo Spring REST Guide để trả về một việc ở dạng JSON.",
+      "Đào sâu · Dùng Testing the Web Layer của Spring để tách test HTTP và test nghiệp vụ.",
+      "Đào sâu · Đối chiếu bảng quyền với hướng dẫn phân quyền của OWASP."
+    ]
+  },
+  {
+    "id": 9,
+    "label": "Hạ tầng và đám mây",
+    "title": "Hạ tầng và điện toán đám mây",
+    "objective": "Triển khai một phiên bản ứng dụng lên Linux, lần theo yêu cầu, xác định nơi lưu dữ liệu và phục hồi từ bản phát hành đã biết.",
+    "topics": [
+      "Linux server, tài khoản dịch vụ, quyền tệp và log",
+      "Máy ảo, container, image và volume",
+      "Dockerfile, Compose và mạng nội bộ",
+      "Nginx reverse proxy, TLS và kiểm tra sức khỏe",
+      "CI/CD, phát hành, sao lưu và phục hồi",
+      "Giám sát, độ trễ, tỉ lệ lỗi, AWS và Azure"
+    ],
+    "notes": [
+      "Máy ảo có hệ điều hành khách và kernel riêng. Container Linux dùng chung kernel của máy chủ và cách ly tài nguyên mà tiến trình thấy. Image gồm lớp chỉ đọc cùng chỉ dẫn chạy. Container có lớp ghi riêng. Volume giúp dữ liệu tồn tại khi thay container.",
+      "Trình duyệt gửi đến Nginx. Proxy chuyển vào API trên mạng nội bộ. API tra database bằng tên dịch vụ. Cổng công bố trên máy chủ có thể khác cổng trong container. Dùng chung mã yêu cầu trong log để theo dấu từng chặng.",
+      "CI chạy test và xây image gắn với commit. Pipeline triển khai đúng image đã thử, chờ ứng dụng sẵn sàng rồi thử đọc, ghi qua proxy. Theo dõi tỉ lệ lỗi và độ trễ p95, mốc mà khoảng 95% yêu cầu hoàn tất trong thời gian bằng hoặc ngắn hơn. Ghi số mẫu và khoảng đo.",
+      "Volume vẫn có thể mất cùng ổ đĩa. Sao lưu nhất quán bằng công cụ database, lưu chỗ độc lập rồi phục hồi vào database mới để kiểm. Muốn quay về image cũ, schema phải tương thích. Thêm trường mới trước khi bỏ cột mà bản cũ còn đọc.",
+      "Trên AWS hoặc Azure, xác định tài nguyên tính toán, mạng, lưu trữ và danh tính dịch vụ. EC2 hoặc Azure VM có thể chạy ứng dụng. S3 hoặc Blob Storage giữ bản sao. Ghi vùng dữ liệu, quyền và nguồn chi phí lên sơ đồ. Có thể làm toàn bộ lab trên máy ảo cục bộ."
+    ],
+    "exercise": "Tìm tiến trình và cổng API trên Linux, đọc log một yêu cầu, đóng gói ứng dụng và gắn volume cho database. Tạo một việc, thay cả hai container rồi kiểm dữ liệu. Dừng riêng API và so phản hồi proxy với log.",
+    "project": "Dùng Compose triển khai Nginx, API và database trên Linux. Thêm pipeline kiểm thử, xây image theo commit, triển khai môi trường thử và kiểm đọc/ghi. Viết sổ vận hành cho khởi động, kiểm tra sức khỏe, log, quay lui và phục hồi dữ liệu mẫu.",
+    "mastery": "Đánh dấu các điểm có thể lỗi trên đường đi yêu cầu. So p50, p95 và tỉ lệ lỗi dưới cùng tải trước/sau một thay đổi. Diễn tập đưa bản lỗi lên, quay lui và khôi phục vào volume mới. Đo thời gian phục hồi và xác định dữ liệu có thể mất từ bản sao gần nhất.",
+    "outcome": "Tái tạo môi trường từ cấu hình, tìm lớp gây lỗi qua bằng chứng và bàn giao quy trình phát hành, phục hồi.",
+    "assessment": "Nhờ người khác triển khai trên máy sạch theo sổ. Kiểm đọc/ghi và đủ dữ liệu sau phục hồi. Báo cáo tự học cần nêu tải, số mẫu, phân vị độ trễ, thời gian phục hồi và giới hạn phép đo.",
+    "teaching": [
+      "Slide · Vẽ Trình duyệt → Nginx → API → Database. Đặt thẻ volume cạnh database rồi thay thẻ container.",
+      "Lab · Tạo việc “Hẹn học”, ghi mã, thay container và tìm lại. Phục hồi bản sao vào volume trống rồi tìm lại theo mã.",
+      "Quiz · Nếu ổ đĩa chứa cả volume và bản sao duy nhất hỏng thì sao? Cần bản sao nhất quán ở nơi độc lập. Kiểm tra bằng một lần phục hồi thử."
+    ],
+    "resources": [
+      "Người mới · Thực hành dòng lệnh, quyền tệp và tiến trình trên Linux Journey.",
+      "Người mới · Học image, container, volume và ứng dụng nhiều dịch vụ với Docker Docs.",
+      "Người mới · Đối chiếu phần tính toán, lưu trữ và mạng của Azure Fundamentals với sơ đồ cục bộ.",
+      "Đào sâu · Dùng bài shell và quản lý phiên bản của MIT Missing Semester để tự động hóa kiểm tra phát hành."
+    ]
+  },
+  {
+    "id": 10,
+    "label": "Chọn hướng chuyên sâu",
+    "title": "Các chủ đề chuyên sâu",
+    "objective": "Chọn một câu hỏi kiểm chứng được, xây nguyên mẫu, so với phương án cơ sở và nêu phạm vi áp dụng của kết luận.",
+    "topics": [
+      "Web và di động: giao diện, trạng thái, ngoại tuyến",
+      "Backend và hệ phân tán: hàng đợi, thử lại, nhất quán",
+      "Kỹ thuật dữ liệu: ETL, chất lượng và chạy lại",
+      "Khoa học dữ liệu và máy học: thống kê, chia tập và đánh giá",
+      "LLM và RAG: truy xuất, dẫn nguồn và đánh giá",
+      "An ninh mạng: mô hình đe dọa và phòng vệ",
+      "Nghiên cứu: MILP, LNS và thí nghiệm tái lập"
+    ],
+    "notes": [
+      "Web và di động · Sau phần mềm, xây màn hình việc cần làm. Trên web, thử dùng hoàn toàn bằng bàn phím và đo thời gian hiện danh sách dài. Trên di động, lưu nháp và mở lại khi mất mạng. Nêu cách giải quyết khi hai thiết bị sửa cùng một việc.",
+      "Backend và hệ phân tán · Sau mạng, database và hạ tầng, đưa nhắc việc vào hàng đợi. Worker có thể xong việc nhưng dừng trước khi xác nhận, khiến thông điệp được giao lại. Dùng khóa nghiệp vụ ổn định cùng ràng buộc duy nhất. Nạp hai thông điệp cùng khóa rồi đếm kết quả.",
+      "Kỹ thuật dữ liệu · Nạp log hoàn tất việc vào bảng sự kiện rồi tổng hợp theo tuần. Chọn khóa để chạy lại một lô vẫn cho cùng số hàng. Theo dõi trùng, trường thiếu và sự kiện đến muộn. Bàn giao đầu vào, truy vấn, số hàng dự kiến và bảng tổng hợp.",
+      "Khoa học dữ liệu và máy học · Dự báo việc trễ hạn. Huấn luyện trên dữ liệu cũ và đánh giá ở giai đoạn sau. Chỉ dùng thông tin đã biết tại lúc dự báo. So với quy tắc cảnh báo khi gần hạn. Báo cáo precision, recall và chi phí cảnh báo nhầm.",
+      "LLM và RAG · Chia ghi chú thành đoạn có mã nguồn và số trang. Bộ truy xuất chọn đoạn bằng từ khóa hoặc độ tương đồng vector. Mô hình ngôn ngữ nhận câu hỏi cùng các đoạn để trả lời có dẫn chứng. Đánh giá riêng việc tìm đúng đoạn và việc bằng chứng hỗ trợ câu trả lời. Thêm câu hỏi ngoài tài liệu.",
+      "An ninh mạng · Vẽ ranh giới tin cậy quanh API và database. Ghi dữ liệu cần bảo vệ, người được đọc và tác động khi lộ. Cấp quyền tối thiểu, giữ bí mật ngoài Git, kiểm quyền từng hành động và kiểm bảng quyền bằng tài khoản mẫu. Nộp sơ đồ cùng kết quả test phòng vệ.",
+      "Nghiên cứu · Dùng biến nhị phân xᵢⱼ để giao việc j cho người i. Mỗi việc có một người và tải mỗi người bị giới hạn. Tối thiểu hóa tổng chi phí tuyến tính. LNS giữ một phần nghiệm khả thi, mở lại một nhóm quyết định rồi tìm cách sửa tốt hơn. Dùng bộ kiểm độc lập để phát hiện nghiệm rẻ nhưng vi phạm ràng buộc."
+    ],
+    "exercise": "Chọn nhánh, ghi câu hỏi, đầu vào, đầu ra và một chỉ số trước khi viết mã. Với RAG, tạo 12 câu hỏi từ năm tài liệu tự viết. Ghi đoạn đáp án cho tám câu và đánh dấu bốn câu thiếu bằng chứng. Đếm số lần truy xuất từ khóa tìm đúng đoạn trong ba kết quả đầu.",
+    "project": "Xây một sản phẩm thuộc nhánh đã chọn. Ví dụ, chatbot RAG trả lời câu hỏi tiếng Việt từ tài liệu riêng, kèm mã đoạn và báo khi thiếu bằng chứng. Nộp câu hỏi có nhãn, bảng tách lỗi truy xuất và sinh câu trả lời, bản demo, hướng dẫn chạy lại và ba ví dụ có giải thích.",
+    "mastery": "So lời giải tham lam, bộ giải MILP và LNS trên cùng bài toán, máy và thời hạn. Ghi trạng thái, nghiệm khả thi tốt nhất, cận nếu có, thời gian và phân bố qua nhiều seed. Tách dữ liệu chỉnh tham số khỏi dữ liệu đánh giá. Với RAG, thay đúng một yếu tố như độ dài đoạn rồi phân tích các câu đổi kết quả.",
+    "outcome": "Có hồ sơ chuyên ngành gồm sản phẩm chạy được, tiêu chí, số đo, phân tích một thất bại và câu hỏi tiếp theo.",
+    "assessment": "Người khác phải chạy được với đầu vào mới, tái tạo kết quả cơ sở và tìm thấy chứng cứ. Với RAG, báo cáo số câu có nguồn đúng trong top 3 trên tám câu có đáp án, số câu dẫn nguồn đúng và số lần từ chối đúng trên bốn câu ngoài tài liệu. Với tối ưu, kiểm ràng buộc mọi nghiệm và nêu ngân sách tính, số lượt chạy.",
+    "teaching": [
+      "Slide · Đặt câu hỏi cạnh ba thẻ ghi chú. Khoanh mã thẻ có bằng chứng và viết câu trả lời ngắn kèm mã.",
+      "Lab · Một người chọn thẻ, người kia chỉ trả lời từ thẻ đó. Thay thẻ liên quan bằng thẻ nhiễu và tìm bước xuất hiện lỗi.",
+      "Quiz · Truy xuất đúng đoạn nhưng câu trả lời sai. Kiểm gì tiếp? Đối chiếu từng mệnh đề với đoạn đã cấp, rồi xem cách diễn giải và dẫn nguồn."
+    ],
+    "resources": [
+      "Người mới · Học HTML ngữ nghĩa, biểu mẫu và khả năng tiếp cận với MDN Learn.",
+      "Người mới · Dựng màn hình đầu tiên và học lưu trữ cục bộ trong Android Basics with Compose.",
+      "Đào sâu · Học sao chép và chịu lỗi ở MIT 6.5840 để phân tích hàng đợi.",
+      "Đào sâu · Đọc Common pitfalls của scikit-learn và thiết kế phép kiểm rò rỉ dữ liệu.",
+      "Đào sâu · Dùng Microsoft Learn để phân biệt bước truy xuất và bước sinh câu trả lời trong RAG.",
+      "Đào sâu · Mô hình hóa bài phân công bằng quy hoạch nguyên hỗn hợp với Google OR-Tools."
+    ]
+  }
+]

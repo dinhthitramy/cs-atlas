@@ -1,0 +1,68 @@
+term	full_name	vi	en
+CS	Computer Science	khoa học máy tính	the study of computation
+IT	Information Technology	công nghệ thông tin	the use of computers to manage information
+CNTT	Công nghệ thông tin	lĩnh vực ứng dụng máy tính để xử lý thông tin	information technology
+CPU	Central Processing Unit	bộ xử lý trung tâm thực thi lệnh	the processor that runs instructions
+RAM	Random Access Memory	bộ nhớ tạm chứa dữ liệu chương trình đang dùng	working memory for running programs
+SSD	Solid-State Drive	ổ lưu trữ dùng bộ nhớ bán dẫn	a drive that stores data in solid-state memory
+ASCII	American Standard Code for Information Interchange	bảng mã ký tự, chẳng hạn 65 biểu diễn chữ A	a character code in which 65 represents A
+RGB	Red, Green, Blue	ba kênh màu đỏ, lục và lam	red, green, and blue light channels
+RGBA	Red, Green, Blue, Alpha	ba kênh màu và kênh alpha biểu diễn độ trong suốt	color channels plus an alpha channel for opacity
+UTF-8	Unicode Transformation Format, 8-bit	dạng mã hóa văn bản dùng đơn vị 8 bit	a text encoding built from 8-bit units
+MB	megabyte	đơn vị bằng 1.000.000 byte	a unit equal to 1,000,000 bytes
+MiB	mebibyte	đơn vị bằng 1.048.576 byte	a unit equal to 1,048,576 bytes
+ID	identifier	mã định danh, ví dụ mã của một công việc	a value that identifies an item
+JSON	JavaScript Object Notation	định dạng văn bản để lưu hoặc trao đổi dữ liệu	a text format for storing or exchanging data
+CLI	Command-Line Interface	giao diện nhận lệnh bằng văn bản	a text-based interface for entering commands
+I/O	Input/Output	thao tác nhập và xuất dữ liệu	reading input and writing output
+MILP	Mixed-Integer Linear Programming	quy hoạch tuyến tính nguyên hỗn hợp	linear optimization with integer decisions
+LNS	Large Neighborhood Search	tìm kiếm lân cận lớn, sửa một nhóm quyết định của nghiệm đang có	a search that reconsiders a group of choices at a time
+BFS	Breadth-First Search	tìm kiếm theo chiều rộng, thăm đồ thị từng lớp	graph search that visits one layer at a time
+DFS	Depth-First Search	tìm kiếm theo chiều sâu, đi sâu một nhánh trước	graph search that follows one branch before backtracking
+ALU	Arithmetic Logic Unit	khối thực hiện phép toán số học và logic	the unit that computes arithmetic and logical operations
+RSS	Resident Set Size	dung lượng bộ nhớ của tiến trình hiện nằm trong RAM	the amount of a process's memory currently in physical memory
+PID	Process Identifier	mã tiến trình	a process identifier
+PPID	Parent Process Identifier	mã tiến trình cha	the identifier of the parent process
+OS	Operating System	hệ điều hành	software that manages a computer's resources
+LAN	Local Area Network	mạng cục bộ, ví dụ mạng trong một phòng máy	a network covering a small area
+OSI	Open Systems Interconnection	mô hình tham chiếu bảy lớp mạng	a seven-layer reference model for networking
+IP	Internet Protocol	giao thức địa chỉ và chuyển gói giữa các mạng	the protocol for addressing and routing packets
+IPv4	Internet Protocol version 4	phiên bản IP dùng địa chỉ 32 bit	the version of IP with 32-bit addresses
+IPv6	Internet Protocol version 6	phiên bản IP dùng địa chỉ 128 bit	the version of IP with 128-bit addresses
+MAC	Media Access Control	trong bài mạng, địa chỉ MAC nhận diện giao diện ở lớp liên kết	in networking, a MAC address identifies a link-layer interface
+ARP	Address Resolution Protocol	giao thức tìm địa chỉ lớp liên kết từ địa chỉ IPv4 trên mạng cục bộ	a protocol for looking up a local link-layer address
+CIDR	Classless Inter-Domain Routing	cách dùng tiền tố mạng như /26	addressing and routing using network prefixes such as /26
+DHCP	Dynamic Host Configuration Protocol	giao thức tự cấp cấu hình mạng cho máy	a protocol that gives hosts their network settings
+DNS	Domain Name System	hệ thống tra cứu tên miền, ví dụ tìm địa chỉ máy chủ	the system that looks up records for domain names
+TCP	Transmission Control Protocol	giao thức truyền luồng byte tin cậy theo thứ tự	a protocol for reliable, ordered byte streams
+UDP	User Datagram Protocol	giao thức gửi gói dữ liệu độc lập	a protocol for sending individual datagrams
+HTTP	Hypertext Transfer Protocol	giao thức yêu cầu và phản hồi trên web	the web request and response protocol
+HTTPS	Hypertext Transfer Protocol Secure	HTTP qua kết nối được bảo vệ bằng TLS	HTTP over a connection secured by TLS
+TLS	Transport Layer Security	giao thức bảo vệ kết nối khi truyền dữ liệu	a protocol for securing a connection
+URL	Uniform Resource Locator	địa chỉ tài nguyên, chẳng hạn địa chỉ một trang web	the address of a resource such as a web page
+SQL	Structured Query Language	ngôn ngữ truy vấn dữ liệu quan hệ	a language for working with relational data
+NoSQL	Not Only SQL	tên chung cho các hệ dữ liệu như kho tài liệu hoặc khóa–giá trị	a family of data systems including document and key-value stores
+ERD	Entity–Relationship Diagram	sơ đồ thực thể và mối quan hệ	a diagram of entities and their relationships
+ACID	Atomicity, Consistency, Isolation, Durability	bốn tính chất của giao dịch: nguyên tử, nhất quán, cô lập, bền vững	four properties of database transactions
+OOP	Object-Oriented Programming	lập trình hướng đối tượng	programming based on objects
+SOLID	Single Responsibility, Open–Closed, Liskov Substitution, Interface Segregation, Dependency Inversion	năm nguyên lý thiết kế: đơn trách nhiệm, đóng–mở, thay thế Liskov, phân tách giao diện, đảo ngược phụ thuộc	five principles for designing objects and their interfaces
+UML	Unified Modeling Language	ngôn ngữ mô hình hóa, dùng để vẽ sơ đồ lớp và trình tự	a modeling language for class and sequence diagrams
+API	Application Programming Interface	giao diện để chương trình gọi chức năng của nhau	an interface that lets programs call each other's functions
+REST	Representational State Transfer	kiểu kiến trúc dịch vụ web tổ chức quanh tài nguyên	an architectural style for services built around resources
+HTML	HyperText Markup Language	ngôn ngữ đánh dấu cấu trúc trang web	a markup language for structuring web pages
+CI	Continuous Integration	tích hợp liên tục, tự động kiểm tra thay đổi mã	regular integration with automated checks
+CD	Continuous Delivery	chuyển giao liên tục, giữ phiên bản đã kiểm thử sẵn sàng phát hành	keeping tested software ready to release
+VM	Virtual Machine	máy ảo chạy hệ điều hành khách	a virtual machine that runs a guest operating system
+AWS	Amazon Web Services	nền tảng điện toán đám mây của Amazon	Amazon's cloud platform
+EC2	Elastic Compute Cloud	dịch vụ máy chủ ảo của Amazon	Amazon's virtual server service
+S3	Simple Storage Service	dịch vụ lưu trữ đối tượng của Amazon	Amazon's object storage service
+ETL	Extract, Transform, Load	trích xuất, biến đổi rồi nạp dữ liệu	a three-step process for moving and preparing data
+ML	Machine Learning	máy học, học từ ví dụ để dự đoán trên dữ liệu mới	learning from examples to make predictions
+LLM	Large Language Model	mô hình ngôn ngữ lớn	a model trained on large amounts of language data
+RAG	Retrieval-Augmented Generation	sinh câu trả lời có hỗ trợ truy xuất tài liệu	generating an answer using retrieved source material
+MIT	Massachusetts Institute of Technology	Viện Công nghệ Massachusetts	a university that publishes open course materials
+CMU	Carnegie Mellon University	Đại học Carnegie Mellon	a university offering the database systems course
+OSSU	Open Source Society University	dự án tổng hợp lộ trình đại học từ học liệu mở	a community curriculum built from open courses
+MDN	Mozilla Developer Network	tên gốc của MDN Web Docs, bộ tài liệu phát triển web	the original name of the MDN Web Docs reference
+OSTEP	Operating Systems: Three Easy Pieces	giáo trình về hệ điều hành	an operating systems textbook
+OWASP	Open Worldwide Application Security Project	dự án mở về bảo mật ứng dụng	an open project on application security
