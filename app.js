@@ -140,6 +140,13 @@ function showDetail(id){
      overview.textContent = t("00 · Meet the parts of a computer");
      const instructions = document.createElement("p");
      instructions.textContent = t(deep ? "Start with the overview, then choose a part to investigate." : "Start with the overview, then open the Beginner lessons in order.");
+     function scriptLink(slides) {
+       const script = document.createElement("a");
+       script.href = slides.getAttribute("href").replace(/\.pptx$/, document.documentElement.lang === "vi" ? ".html" : ".en.html");
+       script.textContent = t("Read script and worked answers");
+       script.setAttribute("aria-label", script.textContent + " · " + slides.textContent);
+       return script;
+     }
      const parts = document.createElement("ol");
      for (const [slug, en, vi] of hardwareLessons) {
        const item = document.createElement("li");
@@ -147,10 +154,14 @@ function showDetail(id){
        deck.href = "lessons/M01/" + (deep ? "mastery" : "beginner") + "/" + slug + ".pptx";
        deck.download = "";
        deck.textContent = document.documentElement.lang === "vi" ? vi : en;
-       item.append(deck);
+       item.append(deck, " · ", scriptLink(deck));
        parts.append(item);
      }
-     section.append(heading, overview, instructions, parts);
+     const scripts = document.createElement("a");
+     scripts.href = "lessons/M01-scripts-en-vi.zip";
+     scripts.download = "";
+     scripts.textContent = t("Download lesson scripts in English and Vietnamese");
+     section.append(heading, overview, " · ", scriptLink(overview), instructions, parts, scripts);
      teaching.querySelector("summary").after(section);
      const recap = document.createElement("p");
      const hardware = document.createElement("a");

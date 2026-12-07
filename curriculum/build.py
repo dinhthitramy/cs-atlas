@@ -184,10 +184,14 @@ def write_guide(modules, intro, vi):
                     "Start with [00 · Meet the parts of a computer](lessons/M01/00-tong-quan-linh-kien.pptx). Follow a sentence from keyboard to screen and storage. Then take the Beginner lessons in order or choose a Mastery lesson to explore one part. Each PowerPoint is in Vietnamese and includes 60 minutes of instruction and 30 minutes of practice.",
                     "Bắt đầu với [00 · Làm quen với các bộ phận máy tính](lessons/M01/00-tong-quan-linh-kien.pptx). Theo dõi một dòng chữ từ bàn phím lên màn hình rồi xuống ổ lưu trữ. Sau đó học cột Người mới theo thứ tự, hoặc chọn bài Chuyên sâu về phần muốn tìm hiểu kỹ. Mỗi file PowerPoint bằng tiếng Việt có 60 phút học và 30 phút thực hành."
                 ))
+                script = tr("Script and worked answers", "Lời giảng và lời giải")
+                suffix = ".html" if vi else ".en.html"
+                sections.append(f"[{script} · 00](lessons/M01/00-tong-quan-linh-kien{suffix}) · "
+                                + tr("[Download all 13 scripts in both languages](lessons/M01-scripts-en-vi.zip)", "[Tải cả 13 lời giảng song ngữ](lessons/M01-scripts-en-vi.zip)"))
                 header = tr("| Part | Beginner | Mastery |", "| Linh kiện | Người mới | Chuyên sâu |")
                 rows = [header, "|---|---|---|"]
                 for slug, en_name, vi_name in hardware_lessons:
-                    rows.append(f"| {tr(en_name, vi_name)} | [PowerPoint](lessons/M01/beginner/{slug}.pptx) | [PowerPoint](lessons/M01/mastery/{slug}.pptx) |")
+                    rows.append(f"| {tr(en_name, vi_name)} | [PowerPoint](lessons/M01/beginner/{slug}.pptx) · [{script}](lessons/M01/beginner/{slug}{suffix}) | [PowerPoint](lessons/M01/mastery/{slug}.pptx) · [{script}](lessons/M01/mastery/{slug}{suffix}) |")
                 sections.append("\n".join(rows))
             if heading == tr("Prerequisites", "Kiến thức tiên quyết") and "branchPrep" in m:
                 sections.append(m["branchPrep"])

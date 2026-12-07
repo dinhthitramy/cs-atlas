@@ -110,14 +110,16 @@ Tính dung lượng ảnh RGBA (Red, Green, Blue, Alpha — ba kênh màu và k�
 
 Bắt đầu với [00 · Làm quen với các bộ phận máy tính](lessons/M01/00-tong-quan-linh-kien.pptx). Theo dõi một dòng chữ từ bàn phím lên màn hình rồi xuống ổ lưu trữ. Sau đó học cột Người mới theo thứ tự, hoặc chọn bài Chuyên sâu về phần muốn tìm hiểu kỹ. Mỗi file PowerPoint bằng tiếng Việt có 60 phút học và 30 phút thực hành.
 
+[Lời giảng và lời giải · 00](lessons/M01/00-tong-quan-linh-kien.html) · [Tải cả 13 lời giảng song ngữ](lessons/M01-scripts-en-vi.zip)
+
 | Linh kiện | Người mới | Chuyên sâu |
 |---|---|---|
-| Bo mạch chủ | [PowerPoint](lessons/M01/beginner/01-bo-mach-chu.pptx) | [PowerPoint](lessons/M01/mastery/01-bo-mach-chu.pptx) |
-| Bộ xử lý trung tâm (CPU) | [PowerPoint](lessons/M01/beginner/02-cpu.pptx) | [PowerPoint](lessons/M01/mastery/02-cpu.pptx) |
-| Bộ nhớ làm việc (RAM) | [PowerPoint](lessons/M01/beginner/03-ram.pptx) | [PowerPoint](lessons/M01/mastery/03-ram.pptx) |
-| Ổ lưu trữ thể rắn (SSD) | [PowerPoint](lessons/M01/beginner/04-ssd.pptx) | [PowerPoint](lessons/M01/mastery/04-ssd.pptx) |
-| Bộ xử lý đồ họa (GPU) | [PowerPoint](lessons/M01/beginner/05-gpu.pptx) | [PowerPoint](lessons/M01/mastery/05-gpu.pptx) |
-| Bộ nguồn (PSU) | [PowerPoint](lessons/M01/beginner/06-bo-nguon.pptx) | [PowerPoint](lessons/M01/mastery/06-bo-nguon.pptx) |
+| Bo mạch chủ | [PowerPoint](lessons/M01/beginner/01-bo-mach-chu.pptx) · [Lời giảng và lời giải](lessons/M01/beginner/01-bo-mach-chu.html) | [PowerPoint](lessons/M01/mastery/01-bo-mach-chu.pptx) · [Lời giảng và lời giải](lessons/M01/mastery/01-bo-mach-chu.html) |
+| Bộ xử lý trung tâm (CPU) | [PowerPoint](lessons/M01/beginner/02-cpu.pptx) · [Lời giảng và lời giải](lessons/M01/beginner/02-cpu.html) | [PowerPoint](lessons/M01/mastery/02-cpu.pptx) · [Lời giảng và lời giải](lessons/M01/mastery/02-cpu.html) |
+| Bộ nhớ làm việc (RAM) | [PowerPoint](lessons/M01/beginner/03-ram.pptx) · [Lời giảng và lời giải](lessons/M01/beginner/03-ram.html) | [PowerPoint](lessons/M01/mastery/03-ram.pptx) · [Lời giảng và lời giải](lessons/M01/mastery/03-ram.html) |
+| Ổ lưu trữ thể rắn (SSD) | [PowerPoint](lessons/M01/beginner/04-ssd.pptx) · [Lời giảng và lời giải](lessons/M01/beginner/04-ssd.html) | [PowerPoint](lessons/M01/mastery/04-ssd.pptx) · [Lời giảng và lời giải](lessons/M01/mastery/04-ssd.html) |
+| Bộ xử lý đồ họa (GPU) | [PowerPoint](lessons/M01/beginner/05-gpu.pptx) · [Lời giảng và lời giải](lessons/M01/beginner/05-gpu.html) | [PowerPoint](lessons/M01/mastery/05-gpu.pptx) · [Lời giảng và lời giải](lessons/M01/mastery/05-gpu.html) |
+| Bộ nguồn (PSU) | [PowerPoint](lessons/M01/beginner/06-bo-nguon.pptx) · [Lời giảng và lời giải](lessons/M01/beginner/06-bo-nguon.html) | [PowerPoint](lessons/M01/mastery/06-bo-nguon.pptx) · [Lời giảng và lời giải](lessons/M01/mastery/06-bo-nguon.html) |
 
 ### Bước tiếp theo
 

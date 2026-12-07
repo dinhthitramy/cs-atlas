@@ -1,4 +1,6 @@
 const vietnameseUI = {
+  "Read script and worked answers": "Đọc lời giảng và lời giải",
+  "Download lesson scripts in English and Vietnamese": "Tải lời giảng và lời giải bằng tiếng Anh và tiếng Việt",
   "Hardware lessons (Vietnamese PowerPoint)": "Bài giảng phần cứng (PowerPoint tiếng Việt)",
   "00 · Meet the parts of a computer": "00 · Làm quen với các bộ phận máy tính",
   "Start with the overview, then choose a part to investigate.": "Học bài tổng quan, sau đó chọn linh kiện bạn muốn phân tích sâu.",
